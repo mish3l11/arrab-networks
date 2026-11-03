@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>تحدي اليوم | عرّاب الشبكات</title>
+    <meta name="description" content="تعرّف على تحدي اليوم وتعلّم الشبكات بالعربية عبر محتوى وأدوات تطبيقية في عرّاب الشبكات.">
+    
 
     <link rel="stylesheet" href="style.css">
 
@@ -190,7 +192,8 @@
 
             <div class="daily-top">
                 <span id="dailyLevel">المستوى</span>
-                <span>⭐ +50 XP</span>
+                <span>⭐ +50 نقطة <small>(تُحفظ على هذا الجهاز)</small></span>
+                <span>رصيدك: <strong id="dailyXpTotal">0</strong></span>
             </div>
 
             <div class="daily-question">
@@ -308,6 +311,25 @@
             String(today.getDate()).padStart(2, "0");
 
         const attemptKey = "arrab_daily_attempt_" + dateKey;
+        const xpKey = "arrab_daily_xp_total";
+        const xpAwardKey = "arrab_daily_xp_awarded_" + dateKey;
+        const xpTotalElement = document.getElementById("dailyXpTotal");
+
+        function updateXpTotal() {
+            if (xpTotalElement) {
+                xpTotalElement.textContent =
+                    String(Number(localStorage.getItem(xpKey)) || 0);
+            }
+        }
+
+        function awardDailyPoints() {
+            if (!localStorage.getItem(xpAwardKey)) {
+                const total = Number(localStorage.getItem(xpKey)) || 0;
+                localStorage.setItem(xpKey, String(total + 50));
+                localStorage.setItem(xpAwardKey, "true");
+            }
+            updateXpTotal();
+        }
 
         const dayNumber = Math.floor(
             new Date(
@@ -398,8 +420,9 @@
 
             if (savedAttempt.correct) {
 
+                awardDailyPoints();
                 resultElement.textContent =
-                    "🎉 إجابة صحيحة! حصلت على +50 XP";
+                    "🎉 إجابة صحيحة! أُضيفت 50 نقطة إلى رصيد هذا الجهاز.";
 
             } else {
 
@@ -438,6 +461,7 @@
 
         const savedAttempt =
             localStorage.getItem(attemptKey);
+        updateXpTotal();
 
         if (savedAttempt) {
 

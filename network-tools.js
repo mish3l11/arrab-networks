@@ -6,6 +6,10 @@
 
     function ipToNumber(ip) {
 
+      if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) {
+        return null;
+      }
+
       const parts = ip.split(".");
 
       if (parts.length !== 4) {
@@ -53,58 +57,29 @@
     /* =====================================================
        SUBNET CALCULATOR
     ===================================================== */
+    function prefixFromMask(mask) {
+      const binary = mask.split(".").map(part => Number(part).toString(2).padStart(8, "0")).join("");
+      if (!/^1*0*$/.test(binary)) return null;
+      return (binary.match(/1/g) || []).length;
+    }
 
     function calculateSubnet() {
-
-      const ip =
-        document.getElementById("subnetIP").value.trim();
-
-      const prefix =
-        Number(
-          document.getElementById("subnetPrefix").value
-        );
-
-      const ipNum =
-        ipToNumber(ip);
-
-      if (ipNum === null) {
-
-        document.getElementById("subnetResult").innerHTML =
-          '<span class="error">❌ عنوان IP غير صحيح.</span>';
-
+      const ip = document.getElementById("subnetIP").value.trim();
+      const prefix = Number(document.getElementById("subnetPrefix").value);
+      const ipNum = ipToNumber(ip);
+      const result = document.getElementById("subnetResult");
+      if (ipNum === null || !Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
+        result.innerHTML = '<span class="error">❌ أدخل عنوان IPv4 صحيحًا وPrefix بين /0 و/32.</span>';
         return;
       }
-
-      const mask =
-        prefix === 0
-          ? 0
-          : (0xffffffff << (32 - prefix)) >>> 0;
-
-      const network =
-        (ipNum & mask) >>> 0;
-
-      const broadcast =
-        (network | (~mask >>> 0)) >>> 0;
-
-      const total =
-        Math.pow(2, 32 - prefix);
-
-      const usable =
-        prefix >= 31
-          ? total
-          : total - 2;
-
-      const firstHost =
-        prefix >= 31
-          ? network
-          : network + 1;
-
-      const lastHost =
-        prefix >= 31
-          ? broadcast
-          : broadcast - 1;
-
-      document.getElementById("subnetResult").innerHTML = `
+      const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+      const network = (ipNum & mask) >>> 0;
+      const broadcast = (network | (~mask >>> 0)) >>> 0;
+      const total = Math.pow(2, 32 - prefix);
+      const usable = prefix >= 31 ? total : total - 2;
+      const firstHost = prefix >= 31 ? network : network + 1;
+      const lastHost = prefix >= 31 ? broadcast : broadcast - 1;
+      result.innerHTML = `
         <div><strong>Network:</strong> ${numberToIp(network)}</div>
         <div><strong>Broadcast:</strong> ${numberToIp(broadcast)}</div>
         <div><strong>First Host:</strong> ${numberToIp(firstHost)}</div>
@@ -114,8 +89,6 @@
         <div><strong>Usable Hosts:</strong> ${usable}</div>
       `;
     }
-
-
     /* =====================================================
        BINARY
     ===================================================== */
@@ -193,99 +166,57 @@
     /* =====================================================
        IP CALCULATOR
     ===================================================== */
-
     function calculateIP() {
-
-      const ip =
-        document.getElementById("ipAddress").value.trim();
-
-      const mask =
-        document.getElementById("subnetMask").value.trim();
-
-      const ipNum =
-        ipToNumber(ip);
-
-      const maskNum =
-        ipToNumber(mask);
-
-      const result =
-        document.getElementById("ipResult");
-
-      if (
-        ipNum === null ||
-        maskNum === null
-      ) {
-
-        result.innerHTML =
-          '<span class="error">❌ تأكد من صحة الـ IP والـ Subnet Mask.</span>';
-
+      const ip = document.getElementById("ipAddress").value.trim();
+      const mask = document.getElementById("subnetMask").value.trim();
+      const ipNum = ipToNumber(ip);
+      const maskNum = ipToNumber(mask);
+      const result = document.getElementById("ipResult");
+      if (ipNum === null || maskNum === null) {
+        result.innerHTML = '<span class="error">❌ تأكد من صحة الـ IP والـ Subnet Mask.</span>';
         return;
       }
-
-      const network =
-        (ipNum & maskNum) >>> 0;
-
-      const broadcast =
-        (network | (~maskNum >>> 0)) >>> 0;
-
-      const total =
-        broadcast - network + 1;
-
-      const usable =
-        total > 2
-          ? total - 2
-          : total;
-
-      const first =
-        total > 2
-          ? network + 1
-          : network;
-
-      const last =
-        total > 2
-          ? broadcast - 1
-          : broadcast;
-
+      const prefix = prefixFromMask(mask);
+      if (prefix === null) {
+        result.innerHTML = '<span class="error">❌ قناع الشبكة غير متصل. استخدم قناعًا متتابعًا مثل 255.255.255.0.</span>';
+        return;
+      }
+      const network = (ipNum & maskNum) >>> 0;
+      const broadcast = (network | (~maskNum >>> 0)) >>> 0;
+      const total = broadcast - network + 1;
+      const usable = prefix >= 31 ? total : total - 2;
+      const first = prefix >= 31 ? network : network + 1;
+      const last = prefix >= 31 ? broadcast : broadcast - 1;
       result.innerHTML = `
         <div><strong>Network:</strong> ${numberToIp(network)}</div>
         <div><strong>Broadcast:</strong> ${numberToIp(broadcast)}</div>
         <div><strong>First Host:</strong> ${numberToIp(first)}</div>
         <div><strong>Last Host:</strong> ${numberToIp(last)}</div>
+        <div><strong>Prefix:</strong> /${prefix}</div>
         <div><strong>Total:</strong> ${total}</div>
         <div><strong>Usable:</strong> ${usable}</div>
       `;
     }
-
-
     /* =====================================================
        CIDR
     ===================================================== */
-
     function calculateCIDR() {
-
-      const prefix =
-        Number(
-          document.getElementById("cidrPrefix").value
-        );
-
-      const total =
-        Math.pow(2, 32 - prefix);
-
-      const usable =
-        total - 2;
-
-      const mask =
-        prefixToMask(prefix);
-
-      document.getElementById("cidrResult").innerHTML = `
+      const prefix = Number(document.getElementById("cidrPrefix").value);
+      const result = document.getElementById("cidrResult");
+      if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32) {
+        result.innerHTML = '<span class="error">❌ يجب أن يكون Prefix بين /0 و/32.</span>';
+        return;
+      }
+      const total = Math.pow(2, 32 - prefix);
+      const usable = prefix >= 31 ? total : total - 2;
+      const mask = prefixToMask(prefix);
+      result.innerHTML = `
         <div><strong>Prefix:</strong> /${prefix}</div>
         <div><strong>Subnet Mask:</strong> ${mask}</div>
         <div><strong>Total Addresses:</strong> ${total}</div>
         <div><strong>Usable Hosts:</strong> ${usable}</div>
       `;
     }
-
-
     /* =====================================================
        PORT REFERENCE
     ===================================================== */
