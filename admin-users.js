@@ -868,13 +868,14 @@ async function deleteUser(id) {
         }
 
 
-        if (data && data.warning) {
-            alert("تم حذف حساب الدخول، لكن تعذر تنظيف سجل ملف المستخدم:
-
-" + data.warning);
-        } else {
-            alert("تم حذف المستخدم بنجاح.");
-        }
+if (data && data.warning) {
+    alert(
+        "تم حذف حساب الدخول، لكن تعذر تنظيف سجل المستخدم:\n\n" +
+        data.warning
+    );
+} else {
+    alert("تم حذف المستخدم بنجاح.");
+}
 
 
         await loadUsers();
