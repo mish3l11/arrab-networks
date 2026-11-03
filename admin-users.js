@@ -776,7 +776,7 @@ async function deleteUser(id) {
         /*
         =========================================
         مهم:
-        الـ Function slug الفعلي عندك هو clever-handler
+        اسم دالة الحذف هو delete-user
         =========================================
         */
 
@@ -787,7 +787,7 @@ async function deleteUser(id) {
         await supabaseClient
             .functions
             .invoke(
-                "clever-handler",
+                "delete-user",
                 {
                     body: {
                         userId:
@@ -868,9 +868,13 @@ async function deleteUser(id) {
         }
 
 
-        alert(
-            "تم حذف المستخدم بنجاح."
-        );
+        if (data && data.warning) {
+            alert("تم حذف حساب الدخول، لكن تعذر تنظيف سجل ملف المستخدم:
+
+" + data.warning);
+        } else {
+            alert("تم حذف المستخدم بنجاح.");
+        }
 
 
         await loadUsers();

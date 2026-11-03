@@ -356,11 +356,23 @@
             }
         }
 
+    
+        /* Hover focus in the admin user table: keep text readable on dark rows. */
+        .admin-users-page .users-card tbody tr:hover td,
+        .admin-users-page .users-card tbody tr:focus-within td {
+            background: #202a36 !important;
+            color: #f8fafc !important;
+        }
+
+        .admin-users-page .users-card tbody tr:hover td strong,
+        .admin-users-page .users-card tbody tr:focus-within td strong {
+            color: #ffe29a !important;
+        }
     </style>
     <link rel="stylesheet" href="site-theme.css">
 </head>
 
-<body>
+<body class="admin-users-page">
 
     <nav>
 
