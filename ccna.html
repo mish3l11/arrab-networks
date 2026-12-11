@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<title>Cisco CCNA | عرّاب الشبكات</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site-theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e8bd55;--light:#ffe29a;--bg:#07090d;--card:#111722;--muted:#a7afbd;--border:rgba(232,189,85,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tajawal,sans-serif}a{text-decoration:none}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at top,rgba(232,189,85,.16),transparent 65%),linear-gradient(#121925,#07090d);border-bottom:1px solid var(--border)}
+.hero small{display:inline-block;color:var(--light);border:1px solid var(--border);border-radius:30px;padding:8px 17px}
+.hero h1{color:var(--light);font-size:clamp(35px,5vw,52px);margin:18px 0 10px}.hero p{max-width:750px;margin:auto;color:var(--muted);font-size:18px;line-height:1.9}
+.wrap{width:min(1050px,calc(100% - 32px));margin:30px auto}.crumb{color:var(--muted);margin-bottom:28px;font-size:14px}.crumb a{color:var(--light)}
+h2{color:var(--light);font-size:26px}.intro{color:var(--muted);line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.stat{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:20px}.stat b{display:block;color:var(--light);font-size:24px}.stat span{color:var(--muted)}
+.note{background:rgba(232,189,85,.05);border:1px solid var(--border);border-right:4px solid var(--gold);border-radius:10px;padding:18px;color:var(--muted);line-height:1.9;margin:25px 0}.note strong{color:var(--light)}
+.modules{display:grid;gap:14px}.module{background:linear-gradient(145deg,#151c28,#0e131c);border:1px solid var(--border);border-radius:13px;overflow:hidden}.module summary{cursor:pointer;list-style:none;padding:20px;display:flex;align-items:center;gap:14px}.module summary::-webkit-details-marker{display:none}.num{width:45px;height:45px;display:grid;place-items:center;background:#292317;color:var(--light);border:1px solid var(--border);border-radius:10px;font-weight:900}.heading{flex:1}.heading b{display:block;color:var(--light);font-size:19px}.heading small{color:var(--muted)}.arrow{color:var(--gold);font-size:22px}.content{padding:0 22px 20px;border-top:1px solid #ffffff12}.content h4{color:var(--light);margin:18px 0 10px}.lessons{padding:0;list-style:none;display:grid;gap:8px}.lessons li{background:#ffffff08;border-radius:8px;padding:11px 13px;color:#d9dee7;line-height:1.7}.lessons li:before{content:"◆";color:var(--gold);margin-left:10px;font-size:10px}.goal{margin-top:13px;padding:12px;background:#53c68c0d;border:1px solid #53c68c30;color:#b9e9d0;border-radius:8px;line-height:1.8}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.lab{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}.lab b{color:var(--light);font-size:17px}.lab p{color:var(--muted);line-height:1.8;margin-bottom:0}
+.quiz{margin-top:40px;padding:22px;background:var(--card);border:1px solid var(--border);border-radius:14px}.question{padding:15px;margin:14px 0;background:#ffffff08;border-radius:9px}.question p{font-weight:700;line-height:1.8}.option{display:block;padding:9px;color:#dce1e9;cursor:pointer}.option input{accent-color:var(--gold);margin-left:8px}.btn{border:0;border-radius:8px;padding:12px 22px;background:linear-gradient(135deg,#e8bd55,#c8952e);color:#17130a;font:800 16px Tajawal;cursor:pointer}.result{display:none;padding:14px;margin-top:15px;border:1px solid #53c68c55;color:#b9e9d0;border-radius:9px;line-height:1.8}.result.show{display:block}
+.back{display:inline-block;margin:30px 0 0;padding:12px 20px;background:linear-gradient(135deg,#e8bd55,#c8952e);border-radius:9px;color:#17130a;font-weight:800}.footer{text-align:center;color:#858d9b;border-top:1px solid #ffffff12;padding:25px;margin-top:45px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.labs{grid-template-columns:1fr}.hero{padding:48px 18px}.hero p{font-size:16px}.module summary{padding:15px}.content{padding:0 15px 17px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<small>CISCO PROFESSIONAL CERTIFICATION</small>
+<h1>Cisco CCNA</h1>
+<p>ابدأ رحلتك في شبكات Cisco، وتعلّم بناء الشبكات وإعداد أجهزة التوجيه والتحويل وإدارة خدمات الشبكة وتأمينها واستكشاف أعطالها.</p>
+</header>
+<main class="wrap">
+<div class="crumb"><a href="index.html">الرئيسية</a> / <a href="certifications.html">الشهادات المهنية</a> / Cisco CCNA</div>
+<h2>نظرة عامة على المسار</h2>
+<p class="intro">مسار تأسيسي يجمع بين المفاهيم النظرية والتطبيق على بيئات محاكاة الشبكات، ويهيئ المتعلم لفهم موضوعات CCNA.</p>
+<div class="stats">
+<div class="stat"><b>6</b><span>وحدات تعليمية</span></div>
+<div class="stat"><b>مبتدئ – متوسط</b><span>المستوى المقترح</span></div>
+<div class="stat"><b>عملي</b><span>مختبرات وتطبيقات</span></div>
+</div>
+<div class="note"><strong>تنويه:</strong> هذه مواد تدريبية تعليمية من عرّاب الشبكات وليست محتوى رسمياً من Cisco. راجع مخطط اختبار CCNA الحالي قبل الاستعداد للاختبار.</div>
+
+<h2>الوحدات التعليمية</h2>
+<div class="modules">
+<details class="module" open>
+<summary><span class="num">01</span><span class="heading"><b>مفاهيم الشبكات</b><small>Network Fundamentals</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>مكونات الشبكة وأدوار أجهزة Router وSwitch وAccess Point.</li><li>نماذج OSI وTCP/IP وتغليف البيانات.</li><li>أنواع الكابلات والوسائط النحاسية والضوئية واللاسلكية.</li><li>Ethernet وMAC Address وعمليات ARP.</li><li>IPv4 وIPv6 ومفاهيم العنونة.</li><li>أساسيات TCP وUDP ومنافذ التطبيقات.</li><li>مبادئ الشبكات اللاسلكية والترددات والقنوات.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> فهم طريقة اتصال الأجهزة وانتقال البيانات داخل الشبكات.</div></div>
+</details>
+<details class="module">
+<summary><span class="num">02</span><span class="heading"><b>الوصول إلى الشبكة وSwitching</b><small>Network Access</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>وظائف السويتش وآلية تعلم عناوين MAC.</li><li>إعداد VLAN وتقسيم الشبكة منطقياً.</li><li>Access Ports وTrunk Ports و802.1Q.</li><li>Inter-VLAN Routing ومفاهيمه.</li><li>Spanning Tree Protocol ومشكلة الحلقات.</li><li>EtherChannel ومبادئ تجميع الروابط.</li><li>إعداد وإدارة الشبكات اللاسلكية WLAN.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> بناء شبكة محلية مقسمة وإدارة الاتصال بين أجزائها.</div></div>
+</details>
+<details class="module">
+<summary><span class="num">03</span><span class="heading"><b>الاتصال والتوجيه</b><small>IP Connectivity</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>جدول التوجيه Routing Table وكيفية قراءته.</li><li>Static Routes وDefault Routes.</li><li>مبادئ OSPF أحادي المنطقة Single Area.</li><li>اختيار المسار ومفهوم Administrative Distance.</li><li>IPv4 Subnetting وتحديد الشبكات والمضيفين.</li><li>IPv6 Routing ومفاهيم Neighbor Discovery.</li><li>التحقق من الاتصال وتحليل مسار الحزم.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> فهم كيفية انتقال الحزم بين الشبكات وإعداد التوجيه الأساسي.</div></div>
+</details>
+<details class="module">
+<summary><span class="num">04</span><span class="heading"><b>خدمات IP</b><small>IP Services</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>DHCP وعمليات توزيع عناوين IP.</li><li>DNS وآلية ترجمة أسماء النطاقات.</li><li>NAT وPAT ومفاهيم ترجمة العناوين.</li><li>NTP ومزامنة الوقت.</li><li>SNMP ومراقبة الأجهزة.</li><li>Syslog وإدارة رسائل السجلات.</li><li>QoS ومبادئ أولوية حركة المرور.</li><li>SSH وإدارة الأجهزة عن بعد.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> إعداد الخدمات الأساسية التي تعتمد عليها الشبكات الحديثة.</div></div>
+</details>
+<details class="module">
+<summary><span class="num">05</span><span class="heading"><b>الأمن ومفاهيم الأتمتة</b><small>Security Fundamentals and Automation</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>مبادئ أمن الشبكات والتهديدات الشائعة.</li><li>إعداد كلمات المرور وتأمين الوصول الإداري.</li><li>Access Control Lists ومفاهيم التحكم في المرور.</li><li>Port Security وحماية منافذ السويتش.</li><li>مفاهيم VPN وأساسيات الاتصال الآمن.</li><li>مقدمة إلى SDN وController-based Networking.</li><li>مفاهيم REST APIs وJSON.</li><li>مقدمة في أدوات الأتمتة وإدارة الإعدادات.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> التعرف على وسائل الحماية والمفاهيم الحديثة لإدارة الشبكات.</div></div>
+</details>
+<details class="module">
+<summary><span class="num">06</span><span class="heading"><b>المختبرات والمراجعة النهائية</b><small>Labs and Exam Preparation</small></span><span class="arrow">⌄</span></summary>
+<div class="content"><h4>الدروس</h4><ul class="lessons">
+<li>التعرف على بيئة Cisco Packet Tracer أو مختبر مناسب.</li><li>الإعداد الأولي لأجهزة Router وSwitch.</li><li>إنشاء VLAN وTrunk وربط الشبكات.</li><li>إعداد Static Routing وOSPF تجريبياً.</li><li>تطبيق DHCP وNAT وACL.</li><li>استكشاف أخطاء الاتصال باستخدام أوامر show وping وtraceroute.</li><li>مراجعة شاملة ومحاكاة اختبار تدريبي.</li>
+</ul><div class="goal"><b>هدف الوحدة:</b> دمج المهارات في سيناريوهات عملية والاستعداد للمراجعة النهائية.</div></div>
+</details>
+</div>
+
+<h2 style="margin-top:40px">المختبرات العملية المقترحة</h2>
+<div class="labs">
+<div class="lab"><b>01 — إعداد شبكة LAN</b><p>ربط عدة أجهزة بسويتش، وضبط عناوين IP واختبار الاتصال بينها.</p></div>
+<div class="lab"><b>02 — VLAN وTrunk</b><p>إنشاء VLAN متعددة وضبط منافذ Access وTrunk والتحقق من مرور البيانات.</p></div>
+<div class="lab"><b>03 — Routing</b><p>ربط شبكتين أو أكثر باستخدام Static Routes ثم تجربة OSPF.</p></div>
+<div class="lab"><b>04 — خدمات الشبكة</b><p>تطبيق DHCP وNAT وACL والتحقق من النتائج بأوامر Cisco IOS.</p></div>
+</div>
+
+<section class="quiz">
+<h2>اختبار CCNA التجريبي</h2>
+<p class="intro">أجب عن الأسئلة التالية ثم اضغط على تصحيح الإجابات. هذا اختبار تدريبي قصير.</p>
+<form id="quiz">
+<div class="question"><p>1. ما وظيفة VLAN الأساسية؟</p>
+<label class="option"><input type="radio" name="q1" value="a"> تقسيم الشبكة المحلية منطقياً</label>
+<label class="option"><input type="radio" name="q1" value="b"> زيادة سرعة المعالج</label>
+<label class="option"><input type="radio" name="q1" value="c"> تحويل IPv4 إلى IPv6 تلقائياً</label></div>
+<div class="question"><p>2. أي بروتوكول توجيه يستخدمه CCNA ضمن موضوعات التوجيه الأساسية؟</p>
+<label class="option"><input type="radio" name="q2" value="a"> FTP</label>
+<label class="option"><input type="radio" name="q2" value="b"> OSPF</label>
+<label class="option"><input type="radio" name="q2" value="c"> SMTP</label></div>
+<div class="question"><p>3. ما الأمر الشائع لعرض جدول التوجيه في Cisco IOS؟</p>
+<label class="option"><input type="radio" name="q3" value="a"> show ip route</label>
+<label class="option"><input type="radio" name="q3" value="b"> show vlan brief</label>
+<label class="option"><input type="radio" name="q3" value="c"> copy running-config</label></div>
+<div class="question"><p>4. ما الغرض من DHCP؟</p>
+<label class="option"><input type="radio" name="q4" value="a"> تشفير الاتصال</label>
+<label class="option"><input type="radio" name="q4" value="b"> توزيع إعدادات IP تلقائياً</label>
+<label class="option"><input type="radio" name="q4" value="c"> منع حلقات Switching</label></div>
+<button class="btn" type="submit">تصحيح الإجابات</button>
+<div class="result" id="result" aria-live="polite"></div>
+</form>
+</section>
+
+<div class="note"><strong>ملاحظة مهمة:</strong> اجتياز الاختبارات داخل الموقع لا يمنح شهادة Cisco CCNA. التسجيل للاختبار الرسمي واجتيازه يكون عبر الجهة المعتمدة.</div>
+<a class="back" href="certifications.html">← العودة إلى بوابة الشهادات</a>
+<a class="back" href="ccnp.html">الانتقال إلى CCNP Enterprise ←</a>
+</main>
+<footer class="footer">عرّاب الشبكات — تعلّم • طبّق • اختبر</footer>
+<script>
+document.getElementById('quiz').addEventListener('submit',function(e){
+e.preventDefault();
+const answers={q1:'a',q2:'b',q3:'a',q4:'b'};
+let score=0,missing=0;
+for(const q in answers){
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+if(!selected)missing++;
+else if(selected.value===answers[q])score++;
+}
+const box=document.getElementById('result');
+box.classList.add('show');
+if(missing){box.textContent='أكمل جميع الأسئلة أولاً. الأسئلة غير المجابة: '+missing;return;}
+box.textContent='نتيجتك: '+score+' من 4. '+(score===4?'ممتاز!':score>=2?'أداء جيد، واصل المراجعة.':'راجع الوحدات الأساسية وحاول مرة أخرى.');
+});
+</script>
+</body>
+</html>

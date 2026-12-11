@@ -4835,3 +4835,187 @@ transition-duration: 0.01ms !important;
         border-radius: 15px;
     }
 }
+
+
+
+/* =====================================
+   تحسين وضوح الأزرار الذهبية
+   Professional Certifications
+===================================== */
+
+.back,
+.np-back,
+.cert-button,
+.np-submit,
+.btn {
+    background: linear-gradient(135deg, #f0c75e, #d6a12e) !important;
+    color: #17130a !important;
+    -webkit-text-fill-color: #17130a !important;
+    font-weight: 900 !important;
+    text-shadow: none !important;
+    border: 1px solid #f5d77f !important;
+    opacity: 1 !important;
+}
+
+/* ضمان وضوح النصوص والأيقونات داخل الأزرار */
+.back *,
+.np-back *,
+.cert-button *,
+.np-submit *,
+.btn * {
+    color: #17130a !important;
+    -webkit-text-fill-color: #17130a !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+/* تأثير مرور المؤشر */
+.back:hover,
+.np-back:hover,
+.cert-button:hover,
+.np-submit:hover,
+.btn:hover {
+    background: linear-gradient(135deg, #ffe29a, #e8bd55) !important;
+    color: #090909 !important;
+    -webkit-text-fill-color: #090909 !important;
+    border-color: #ffe29a !important;
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+/* وضوح أرقام وأيقونات الوحدات */
+.num,
+.np-module-number,
+.cert-icon {
+    color: #ffe29a !important;
+    -webkit-text-fill-color: #ffe29a !important;
+    background: rgba(232, 189, 85, 0.14) !important;
+    border: 1px solid rgba(232, 189, 85, 0.55) !important;
+    font-weight: 900 !important;
+}
+
+/* تحسين ظهور الأسهم والرموز داخل الأزرار */
+.back::first-letter,
+.np-back::first-letter {
+    color: #17130a !important;
+}
+
+
+.cert-hero {
+    width: min(1100px, calc(100% - 30px));
+    margin: 30px auto;
+    text-align: center;
+}
+
+.cert-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(232,189,85,.35);
+    box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+.cert-hero-banner {
+    padding: 0 !important;
+    margin: 30px auto !important;
+    width: min(1100px, calc(100% - 30px));
+    background: transparent !important;
+    border: none !important;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.cert-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid rgba(232,189,85,.4);
+    box-shadow: 0 15px 45px rgba(0,0,0,.45);
+}
+
+
+.cert-hero-banner {
+    width: min(1100px, calc(100% - 30px));
+    margin: 30px auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.cert-hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid rgba(232,189,85,.4);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.45);
+}
+
+.cert-hero-banner {
+    position: relative;
+}
+
+.cert-home-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 18px;
+    border-radius: 10px;
+
+    background: rgba(10, 14, 22, 0.92);
+    border: 1px solid #e8bd55;
+
+    color: #ffe29a !important;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.cert-home-button span {
+    font-size: 21px;
+    color: #ffe29a;
+}
+
+.cert-home-button:hover {
+    background: #e8bd55;
+    color: #17130a !important;
+    transform: translateY(-2px);
+}
+
+.cert-home-button:hover span {
+    color: #17130a;
+}
+
+@media (max-width: 600px) {
+    .cert-home-button {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 0 auto 25px;
+    border-radius: 16px;
+    object-fit: cover;
+}

@@ -1,0 +1,1388 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<title>CompTIA Network+ | أكاديمية عرّاب الشبكات</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site-theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --gold:#e8bd55;
+ --light:#ffe29a;
+ --bg:#07090d;
+ --card:#111722;
+ --muted:#a7afbd;
+ --border:rgba(232,189,85,.22);
+ --green:#53c68c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tajawal,sans-serif}
+a{text-decoration:none}
+button{font-family:inherit}
+.np-hero{
+ text-align:center;padding:65px 20px;
+ background:radial-gradient(ellipse at top,rgba(232,189,85,.17),transparent 65%),linear-gradient(#121925,#07090d);
+ border-bottom:1px solid var(--border)
+}
+.np-label{display:inline-block;padding:8px 18px;border:1px solid var(--border);border-radius:30px;color:var(--light);background:#e8bd5510}
+.np-hero h1{font-size:clamp(32px,5vw,50px);color:var(--light);margin:18px 0}
+.np-hero p{max-width:760px;margin:auto;color:var(--muted);font-size:18px;line-height:1.9}
+.np-container{width:min(1100px,calc(100% - 30px));margin:30px auto}
+.np-breadcrumb{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:30px}
+.np-breadcrumb a{color:var(--light)}
+.np-heading{margin:35px 0 18px}
+.np-heading h2{color:var(--light);font-size:26px;margin:0 0 8px}
+.np-heading p{color:var(--muted);line-height:1.8;margin:0}
+.np-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
+.np-stat{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:20px;text-align:center}
+.np-stat strong{display:block;color:var(--light);font-size:25px}
+.np-stat span{color:var(--muted);font-size:14px}
+.np-note{background:#e8bd5509;border:1px solid var(--border);border-right:4px solid var(--gold);border-radius:11px;padding:17px;color:var(--muted);line-height:1.9;margin:25px 0}
+.np-note strong{color:var(--light)}
+.np-module{background:linear-gradient(145deg,#151c28,#0e131c);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:15px}
+.np-module[open]{border-color:#e8bd5580}
+.np-module>summary{display:flex;align-items:center;gap:14px;padding:20px;cursor:pointer;list-style:none}
+.np-module>summary::-webkit-details-marker,.lesson>summary::-webkit-details-marker{display:none}
+.np-number{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:10px;background:#e8bd5515;border:1px solid var(--border);color:var(--light);font-weight:900;font-size:19px}
+.np-module-title{flex:1}
+.np-module-title strong{display:block;color:var(--light);font-size:19px}
+.np-module-title small{color:var(--muted)}
+.np-arrow{color:var(--gold);font-size:23px;transition:.2s}
+details[open]>.np-module>summary .np-arrow,
+details[open]>summary .np-arrow{transform:rotate(180deg)}
+.np-module-content{padding:20px;border-top:1px solid #ffffff12}
+.np-module-content>p{color:#c5ccd6;line-height:2}
+.np-objective{background:#53c68c0d;border:1px solid #53c68c30;border-radius:9px;padding:14px;color:#b9e9d0;line-height:1.9;margin:15px 0}
+.np-objective strong{color:#b9e9d0}
+.lesson-list{display:grid;gap:12px;margin-top:20px}
+.lesson{background:#0b111a;border:1px solid #ffffff12;border-radius:11px;overflow:hidden}
+.lesson[open]{border-color:#e8bd5560}
+.lesson>summary{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;list-style:none}
+.lesson-num{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;border-radius:8px;background:#e8bd5515;color:var(--light);font-weight:900}
+.lesson-title{flex:1;color:var(--light);font-weight:800;font-size:16px}
+.lesson-body{padding:18px;border-top:1px solid #ffffff12;color:#d6dce6;line-height:2}
+.lesson-body h4{color:var(--light);font-size:18px;margin:20px 0 8px}
+.lesson-body h4:first-child{margin-top:0}
+.lesson-body p{margin:9px 0}
+.lesson-body ul{padding-right:22px}
+.lesson-body li{margin-bottom:7px}
+.lesson-body table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+.lesson-body th,.lesson-body td{border:1px solid var(--border);padding:10px;text-align:right}
+.lesson-body th{background:#e8bd5512;color:var(--light)}
+.lesson-body td{color:#d6dce6}
+.term{color:var(--light);font-weight:800}
+.example{background:#070b12;border:1px solid var(--border);border-right:3px solid var(--gold);padding:14px;border-radius:9px;margin:15px 0;overflow-x:auto}
+.example strong{color:var(--light)}
+.example pre{direction:ltr;text-align:left;color:#b9e9d0;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.8}
+.tip{background:#53c68c0d;border:1px solid #53c68c30;border-radius:9px;padding:13px;color:#b9e9d0;margin-top:15px}
+.lab-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.lab-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.lab-card h3{color:var(--light);margin:0 0 10px;font-size:18px}
+.lab-card p{color:var(--muted);line-height:1.8;margin:8px 0}
+.lab-card ol{color:#d6dce6;line-height:2;padding-right:20px}
+.lab-result{color:#b9e9d0!important;border-top:1px solid #ffffff12;padding-top:10px}
+.quiz{background:linear-gradient(145deg,#151c28,#0e131c);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:25px}
+.quiz h3{color:var(--light);font-size:21px;margin:0 0 8px}
+.quiz-intro{color:var(--muted);line-height:1.8}
+.question{background:#ffffff08;border:1px solid #ffffff0b;border-radius:10px;padding:15px;margin:13px 0}
+.question h4{margin:0 0 12px;line-height:1.8}
+.option{display:flex;gap:9px;align-items:flex-start;padding:10px;margin-top:7px;border-radius:8px;background:#ffffff05;cursor:pointer;color:#dce1e9;line-height:1.7}
+.option:hover{background:#e8bd5510}
+.option input{accent-color:var(--gold);margin-top:6px}
+.quiz-btn,.gold-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #f5d77f;border-radius:9px;padding:12px 20px;background:linear-gradient(135deg,#f0c75e,#d6a12e);color:#17130a!important;-webkit-text-fill-color:#17130a;font-weight:900;font-size:15px;cursor:pointer;transition:.2s}
+.quiz-btn:hover,.gold-btn:hover{background:linear-gradient(135deg,#ffe29a,#e8bd55);transform:translateY(-2px)}
+.quiz-result{display:none;margin-top:15px;padding:15px;border-radius:9px;background:#53c68c0d;border:1px solid #53c68c50;color:#b9e9d0;line-height:1.9}
+.quiz-result.show{display:block}
+.answer-review{margin-top:12px;padding-top:12px;border-top:1px solid #53c68c30}
+.answer-review div{margin:8px 0}
+.correct{color:#8ce0ae}
+.incorrect{color:#ffaaaa}
+.np-progress{height:9px;background:#ffffff12;border-radius:20px;overflow:hidden;margin:12px 0}
+.np-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8952e,#ffe29a);transition:width .3s}
+.np-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.np-footer{text-align:center;color:#858d9b;border-top:1px solid #ffffff12;padding:25px;margin-top:45px}
+@media(max-width:650px){
+ .np-stats{grid-template-columns:1fr}
+ .lab-list{grid-template-columns:1fr}
+ .np-hero{padding:45px 17px}
+ .np-hero p{font-size:16px}
+ .np-module>summary{padding:14px}
+ .np-module-content{padding:14px}
+ .lesson-body{padding:13px}
+ .lesson-body table{font-size:12px}
+ .lesson-title{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="np-hero">
+ <div class="np-label">COMPTIA PROFESSIONAL CERTIFICATION</div>
+ <h1>CompTIA Network+</h1>
+ <p>مسار تعليمي متكامل لفهم الشبكات وتصميمها وتشغيلها وتأمينها واستكشاف أعطالها من الأساسيات حتى التطبيق العملي.</p>
+</header>
+
+<main class="np-container">
+
+<nav class="np-breadcrumb">
+ <a href="index.html">الرئيسية</a>
+ <span>/</span>
+ <a href="certifications.html">بوابة الشهادات المهنية</a>
+ <span>/</span>
+ <span>CompTIA Network+</span>
+</nav>
+
+<section>
+ <div class="np-heading">
+  <h2>نظرة عامة على المسار</h2>
+  <p>ابدأ من المفاهيم الأساسية، ثم انتقل تدريجياً إلى البنية التحتية والأمن والتشغيل واستكشاف الأعطال.</p>
+ </div>
+ <div class="np-stats">
+  <div class="np-stat"><strong>6</strong><span>وحدات تعليمية</span></div>
+  <div class="np-stat"><strong>مبتدئ – متوسط</strong><span>المستوى المقترح</span></div>
+  <div class="np-stat"><strong>عملي</strong><span>شرح ومختبرات واختبارات</span></div>
+ </div>
+</section>
+
+<div class="np-note">
+ <strong>تنويه:</strong>
+ هذه مواد تدريبية مستقلة من عرّاب الشبكات، وليست مواد رسمية صادرة عن CompTIA. راجع أهداف الاختبار وإصداره الحالي قبل التسجيل. إكمال المسار لا يمنح شهادة مهنية.
+</div>
+
+<div class="np-heading">
+ <h2>الوحدات التعليمية الست</h2>
+ <p>افتح كل وحدة، وادرس الدروس بالترتيب، ثم نفّذ المختبر وأجب عن الاختبار.</p>
+</div>
+
+<!-- ================================================= -->
+<!-- الوحدة الأولى -->
+<!-- ================================================= -->
+
+<details class="np-module" open>
+<summary>
+ <span class="np-number">01</span>
+ <span class="np-module-title"><strong>أساسيات الشبكات</strong><small>Networking Fundamentals</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+
+<p>تتعرف في هذه الوحدة على مفهوم الشبكات ومكوناتها وأنواعها ونماذج الاتصال وأجهزة الشبكة ووسائط نقل البيانات.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> فهم بنية الشبكة، والتمييز بين أنواعها، وشرح نموذج OSI، ومعرفة دور أجهزة الشبكات ووسائط الاتصال.</div>
+
+<div class="lesson-list">
+
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">مقدمة في الشبكات ومكوناتها</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما هي شبكة الحاسب؟</h4>
+<p>شبكة الحاسب مجموعة من الأجهزة المتصلة ببعضها لتبادل البيانات ومشاركة الموارد والخدمات. تشمل هذه الأجهزة الحواسيب والخوادم والطابعات والهواتف وأجهزة الشبكة.</p>
+<h4>أهداف إنشاء الشبكات</h4>
+<ul>
+<li>مشاركة الملفات والبيانات.</li><li>مشاركة الطابعات والموارد.</li><li>الوصول إلى الإنترنت والخدمات المركزية.</li><li>ربط فروع المؤسسات.</li><li>تسهيل الإدارة والمراقبة.</li>
+</ul>
+<h4>مكونات الشبكة</h4>
+<table><tr><th>المكون</th><th>وظيفته</th></tr>
+<tr><td>End Device</td><td>جهاز المستخدم أو الخادم.</td></tr>
+<tr><td>Switch</td><td>ربط الأجهزة داخل الشبكة المحلية.</td></tr>
+<tr><td>Router</td><td>ربط شبكات IP مختلفة.</td></tr>
+<tr><td>Server</td><td>تقديم الخدمات والموارد.</td></tr>
+<tr><td>Transmission Media</td><td>وسيط نقل البيانات.</td></tr></table>
+<h4>مثال</h4>
+<p>في مكتب يحتوي على أجهزة موظفين وطابعة وسويتش وراوتر، تتصل الأجهزة بالسويتش لمشاركة الموارد، ويتصل الراوتر بالشبكة الخارجية لتوفير الإنترنت.</p>
+<div class="example"><strong>تصور الشبكة:</strong><pre>
+Internet
+   |
+ Router
+   |
+ Switch
+ |   |   |   |
+PC1 PC2 PC3 Printer</pre></div>
+<div class="tip">تذكر: الشبكة تتكون من أجهزة وروابط وعناوين وبروتوكولات وخدمات.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">أنواع الشبكات LAN وWAN وWLAN</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>LAN – Local Area Network</h4>
+<p>شبكة محلية تربط الأجهزة ضمن مساحة محدودة، مثل المنزل أو المكتب أو مبنى الشركة.</p>
+<h4>WAN – Wide Area Network</h4>
+<p>شبكة واسعة تربط شبكات ومواقع جغرافية متباعدة، مثل ربط فروع شركة في مدن مختلفة.</p>
+<h4>WLAN – Wireless LAN</h4>
+<p>شبكة محلية لاسلكية تستخدم Wi-Fi لربط الأجهزة دون الحاجة إلى كابل لكل جهاز.</p>
+<h4>أنواع أخرى</h4>
+<table><tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td>PAN</td><td>Personal Area Network</td><td>Bluetooth</td></tr>
+<tr><td>LAN</td><td>Local Area Network</td><td>شبكة مكتب</td></tr>
+<tr><td>WLAN</td><td>Wireless LAN</td><td>Wi-Fi</td></tr>
+<tr><td>MAN</td><td>Metropolitan Area Network</td><td>شبكة على مستوى مدينة</td></tr>
+<tr><td>WAN</td><td>Wide Area Network</td><td>ربط فروع مؤسسة</td></tr></table>
+<div class="tip">للاختبار: WLAN شبكة محلية لاسلكية، بينما WAN شبكة واسعة. تشابه الحروف لا يعني تشابه الوظيفة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">نموذج OSI ونموذج TCP/IP</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>نموذج OSI</h4>
+<p>إطار مرجعي يقسم الاتصال الشبكي إلى سبع طبقات لتسهيل فهم وظائف الشبكة وتحليل الأعطال.</p>
+<table><tr><th>رقم</th><th>الطبقة</th><th>وظيفتها</th></tr>
+<tr><td>7</td><td>Application</td><td>خدمات التطبيقات.</td></tr>
+<tr><td>6</td><td>Presentation</td><td>تنسيق البيانات والتشفير والضغط.</td></tr>
+<tr><td>5</td><td>Session</td><td>إدارة جلسات الاتصال.</td></tr>
+<tr><td>4</td><td>Transport</td><td>النقل والمنافذ والموثوقية.</td></tr>
+<tr><td>3</td><td>Network</td><td>IP والتوجيه.</td></tr>
+<tr><td>2</td><td>Data Link</td><td>الإطارات وعناوين MAC.</td></tr>
+<tr><td>1</td><td>Physical</td><td>الإشارات والكابلات والوسائط.</td></tr></table>
+<h4>نموذج TCP/IP</h4>
+<ul><li>Application: خدمات التطبيقات.</li><li>Transport: TCP وUDP.</li><li>Internet: IP والتوجيه.</li><li>Network Access: الوصول إلى الوسيط.</li></ul>
+<h4>استخدام النموذج في استكشاف الأعطال</h4>
+<div class="example"><pre>
+Physical  : Check cable and link
+Data Link : Check VLAN and MAC
+Network   : Check IP and gateway
+Transport : Check TCP/UDP ports
+Application: Check application service
+</pre></div>
+<div class="tip">السويتش التقليدي يعمل غالباً في الطبقة الثانية، والراوتر يوجّه الحزم في الطبقة الثالثة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">أجهزة الشبكات ووظائفها</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Switch</h4><p>يربط الأجهزة داخل الشبكة المحلية، ويتعلم عناوين MAC ويبني جدولاً لتوجيه الإطارات إلى المنافذ المناسبة.</p>
+<h4>Router</h4><p>يربط شبكات IP مختلفة ويستخدم جدول التوجيه لاختيار المسار.</p>
+<h4>Access Point</h4><p>يوفر اتصالاً لاسلكياً ويربط أجهزة Wi-Fi بالشبكة.</p>
+<h4>Firewall</h4><p>يفحص حركة المرور ويطبق قواعد السماح والمنع لحماية الشبكة.</p>
+<h4>Modem</h4><p>ينهي أو يحول اتصال مزود الخدمة وفق تقنية الاتصال المستخدمة.</p>
+<h4>مقارنة</h4>
+<table><tr><th>الجهاز</th><th>الاستخدام</th></tr>
+<tr><td>Switch</td><td>ربط أجهزة LAN.</td></tr><tr><td>Router</td><td>ربط شبكات مختلفة.</td></tr><tr><td>Access Point</td><td>الاتصال اللاسلكي.</td></tr><tr><td>Firewall</td><td>التحكم الأمني في المرور.</td></tr><tr><td>Load Balancer</td><td>توزيع الطلبات على عدة خوادم.</td></tr></table>
+<div class="tip">لا تخلط بين السويتش والراوتر: الأول يربط أجهزة الشبكة المحلية، والثاني يربط شبكات IP.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">طوبولوجيا الشبكات ووسائط الاتصال</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Network Topology</h4>
+<p>هي طريقة ترتيب الأجهزة والروابط داخل الشبكة، وقد تكون فيزيائية أو منطقية.</p>
+<ul>
+<li><b>Star:</b> الأجهزة تتصل بجهاز مركزي.</li>
+<li><b>Bus:</b> الأجهزة تشترك في وسيط رئيسي.</li>
+<li><b>Ring:</b> الأجهزة ترتبط في حلقة.</li>
+<li><b>Mesh:</b> روابط متعددة بين الأجهزة لزيادة الاعتمادية.</li>
+<li><b>Hybrid:</b> مزيج من عدة طوبولوجيات.</li>
+</ul>
+<h4>وسائط الاتصال</h4>
+<table><tr><th>الوسيط</th><th>الخصائص</th></tr>
+<tr><td>Twisted Pair</td><td>كابلات نحاسية شائعة في Ethernet.</td></tr>
+<tr><td>Coaxial</td><td>كابل محوري يستخدم في تطبيقات مختلفة.</td></tr>
+<tr><td>Fiber Optic</td><td>نقل البيانات بالضوء لمسافات وسرعات عالية.</td></tr>
+<tr><td>Wireless</td><td>نقل لاسلكي باستخدام موجات الراديو.</td></tr></table>
+<div class="tip">اختيار الوسيط يعتمد على المسافة والسرعة والتكلفة والبيئة ومتطلبات الاعتمادية.</div>
+</div>
+</details>
+</div>
+
+<!-- مختبرات الوحدة الأولى -->
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة الأولى</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: بناء شبكة LAN</h3>
+<p><b>الهدف:</b> إنشاء شبكة محلية بسيطة.</p>
+<ol><li>افتح Packet Tracer أو بيئة محاكاة مناسبة.</li><li>أضف Switch وثلاثة أجهزة PC.</li><li>صل الأجهزة بالسويتش.</li><li>اضبط عناوين IP في الشبكة نفسها.</li><li>اختبر الاتصال باستخدام ping.</li></ol>
+<div class="example"><pre>
+PC1: 192.168.1.10
+PC2: 192.168.1.11
+PC3: 192.168.1.12
+Mask: 255.255.255.0
+</pre></div>
+<p class="lab-result"><b>النتيجة المتوقعة:</b> نجاح الاتصال بين الأجهزة بعد اكتمال إعدادها.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: اكتشاف مكونات الشبكة</h3>
+<p><b>الهدف:</b> التمييز بين أجهزة الشبكة.</p>
+<ol><li>افحص شبكة منزلية أو مختبرية.</li><li>حدد الراوتر والسويتش ونقطة الوصول.</li><li>ارسم مسار الاتصال من جهاز المستخدم إلى الإنترنت.</li><li>اكتب وظيفة كل جهاز.</li></ol>
+<p class="lab-result"><b>النتيجة المتوقعة:</b> رسم يوضح الأجهزة ومسؤولية كل منها.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="1">
+<h3>اختبار الوحدة الأولى</h3>
+<p class="quiz-intro">أجب عن الأسئلة ثم اضغط تصحيح الاختبار لعرض النتيجة والتفسير.</p>
+<div class="question" data-answer="b" data-explain="LAN هي شبكة محلية تربط الأجهزة ضمن نطاق محدود.">
+<h4>1. ما نوع الشبكة المستخدمة عادة داخل مكتب واحد؟</h4>
+<label class="option"><input type="radio" name="u1q1" value="a"> WAN</label>
+<label class="option"><input type="radio" name="u1q1" value="b"> LAN</label>
+<label class="option"><input type="radio" name="u1q1" value="c"> MAN</label>
+</div>
+<div class="question" data-answer="c" data-explain="الطبقة الثالثة Network هي طبقة العنونة المنطقية والتوجيه.">
+<h4>2. أي طبقة في OSI مسؤولة عن التوجيه؟</h4>
+<label class="option"><input type="radio" name="u1q2" value="a"> Physical</label>
+<label class="option"><input type="radio" name="u1q2" value="b"> Data Link</label>
+<label class="option"><input type="radio" name="u1q2" value="c"> Network</label>
+</div>
+<div class="question" data-answer="a" data-explain="السويتش يربط الأجهزة داخل الشبكة المحلية ويستخدم عناوين MAC.">
+<h4>3. ما الجهاز الذي يربط أجهزة LAN؟</h4>
+<label class="option"><input type="radio" name="u1q3" value="a"> Switch</label>
+<label class="option"><input type="radio" name="u1q3" value="b"> Modem</label>
+<label class="option"><input type="radio" name="u1q3" value="c"> Firewall فقط</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الوحدة الثانية -->
+<!-- ================================================= -->
+
+<details class="np-module">
+<summary>
+ <span class="np-number">02</span>
+ <span class="np-module-title"><strong>عناوين الشبكات وبروتوكولات الاتصال</strong><small>IP Addressing and Network Protocols</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+<p>تركز هذه الوحدة على عناوين IPv4 وIPv6 وتقسيم الشبكات والبروتوكولات والمنافذ التي تستخدمها التطبيقات للتواصل.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> قراءة عناوين IP، فهم Subnet Mask، التمييز بين TCP وUDP، والتعرف على خدمات الشبكة الشائعة.</div>
+
+<div class="lesson-list">
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">مقدمة في IPv4 وIPv6</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما هو عنوان IP؟</h4>
+<p>عنوان IP هو عنوان منطقي يستخدم لتحديد واجهة جهاز ضمن شبكة IP، ويساعد على إيصال الحزم إلى الوجهة الصحيحة.</p>
+<h4>IPv4</h4>
+<p>يتكون من 32 بت ويكتب عادة بأربع مجموعات عشرية مفصولة بنقاط.</p>
+<div class="example"><pre>192.168.1.25</pre></div>
+<h4>IPv6</h4>
+<p>يتكون من 128 بت ويكتب بصيغة سداسية عشرية مفصولة بنقطتين.</p>
+<div class="example"><pre>2001:db8:1::25</pre></div>
+<h4>الفرق</h4>
+<table><tr><th>العنصر</th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td>الحجم</td><td>32 بت</td><td>128 بت</td></tr>
+<tr><td>الصيغة</td><td>عشرية</td><td>سداسية عشرية</td></tr>
+<tr><td>مثال</td><td>192.168.1.1</td><td>2001:db8::1</td></tr></table>
+<div class="tip">العنوان 127.0.0.1 هو Loopback شائع في IPv4، ويستخدم الجهاز لاختبار مكدس الشبكة المحلي.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">Subnet Mask وCIDR وتقسيم الشبكات</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما وظيفة Subnet Mask؟</h4>
+<p>تحدد قناع الشبكة أي أجزاء عنوان IPv4 تمثل الشبكة وأي أجزاء تمثل المضيف.</p>
+<h4>أمثلة على الأقنعة</h4>
+<table><tr><th>CIDR</th><th>Subnet Mask</th><th>عدد بتات المضيف</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>8</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>7</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>6</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>5</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>4</td></tr></table>
+<h4>مثال حسابي</h4>
+<p>في الشبكة 192.168.10.0/24، يكون عنوان الشبكة 192.168.10.0 وعنوان البث 192.168.10.255، ونطاق المضيفين المعتاد من 192.168.10.1 إلى 192.168.10.254.</p>
+<div class="example"><pre>
+Network:   192.168.10.0
+First IP:  192.168.10.1
+Last IP:   192.168.10.254
+Broadcast: 192.168.10.255
+</pre></div>
+<div class="tip">في الشبكات التقليدية ذات IPv4، عدد المضيفين القابلين للاستخدام في شبكة /24 هو 254.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">العناوين العامة والخاصة والبوابة الافتراضية</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Private IP</h4>
+<p>عناوين خاصة تستخدم داخل الشبكات ولا توجه مباشرة عبر الإنترنت العام. النطاقات الخاصة في IPv4 هي:</p>
+<ul><li>10.0.0.0/8</li><li>172.16.0.0/12</li><li>192.168.0.0/16</li></ul>
+<h4>Public IP</h4>
+<p>عنوان قابل للتوجيه على الإنترنت العام، ويخصص وفق سياسات مزود الخدمة وسجلات العناوين.</p>
+<h4>Default Gateway</h4>
+<p>العنوان الذي يرسل إليه الجهاز الحزم عندما تكون وجهتها خارج الشبكة المحلية، وغالباً يكون عنوان واجهة الراوتر المحلية.</p>
+<div class="example"><pre>
+PC Address: 192.168.1.20
+Subnet:     255.255.255.0
+Gateway:    192.168.1.1
+DNS:        192.168.1.1
+</pre></div>
+<div class="tip">وجود عنوان IP صحيح لا يكفي وحده للوصول إلى الشبكات الخارجية إذا كانت البوابة الافتراضية غير صحيحة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">TCP وUDP والمنافذ</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>TCP</h4>
+<p>بروتوكول نقل يعتمد على إنشاء اتصال ويوفر آليات لترتيب البيانات وإعادة إرسال ما يفقد منها والتحكم في التدفق.</p>
+<h4>UDP</h4>
+<p>بروتوكول نقل دون إنشاء اتصال بالطريقة نفسها، ويقدم حملاً أقل وتأخيراً منخفضاً في بعض الاستخدامات، لكنه لا يقدم ضمانات تسليم وترتيب مماثلة لـ TCP.</p>
+<table><tr><th>البروتوكول</th><th>المنفذ الافتراضي</th><th>الاستخدام</th></tr>
+<tr><td>HTTP</td><td>TCP 80</td><td>تصفح الويب</td></tr>
+<tr><td>HTTPS</td><td>TCP 443</td><td>تصفح مشفر</td></tr>
+<tr><td>SSH</td><td>TCP 22</td><td>إدارة آمنة عن بعد</td></tr>
+<tr><td>DNS</td><td>UDP/TCP 53</td><td>حل أسماء النطاقات</td></tr>
+<tr><td>DHCP</td><td>UDP 67/68</td><td>توزيع عناوين IPv4</td></tr>
+<tr><td>FTP</td><td>TCP 20/21</td><td>نقل الملفات التقليدي</td></tr>
+<tr><td>SMTP</td><td>TCP 25</td><td>إرسال البريد بين الخوادم</td></tr>
+<tr><td>RDP</td><td>TCP/UDP 3389</td><td>سطح المكتب البعيد</td></tr></table>
+<div class="tip">DNS قد يستخدم UDP للاستعلامات المعتادة، وTCP في حالات مثل نقل المناطق وبعض الردود الكبيرة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">بروتوكولات وخدمات الشبكة</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>DNS</h4><p>يترجم أسماء النطاقات إلى معلومات مثل عناوين IP، ليساعد التطبيقات على الوصول إلى الخدمات بأسمائها.</p>
+<h4>DHCP</h4><p>يوزع إعدادات IP تلقائياً، ومنها العنوان وقناع الشبكة والبوابة وخادم DNS.</p>
+<h4>ARP</h4><p>يساعد IPv4 على اكتشاف عنوان MAC المقابل لعنوان IPv4 ضمن الشبكة المحلية.</p>
+<h4>NTP</h4><p>يستخدم لمزامنة الوقت بين الأجهزة، وهو مهم للسجلات والتحقق والشهادات الرقمية.</p>
+<h4>ICMP</h4><p>يستخدم لرسائل التحكم والتشخيص، ويستفيد منه أمر ping في اختبار الوصول.</p>
+<div class="example"><strong>أوامر استكشاف مفيدة:</strong><pre>
+ipconfig /all
+ping 192.168.1.1
+nslookup example.com
+tracert example.com
+</pre></div>
+</div>
+</details>
+</div>
+
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة الثانية</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: إعداد IPv4</h3>
+<ol><li>افتح إعدادات بطاقة الشبكة في جهاز تجريبي.</li><li>أدخل العنوان 192.168.20.10.</li><li>أدخل القناع 255.255.255.0.</li><li>حدد البوابة 192.168.20.1.</li><li>افحص الإعدادات باستخدام ipconfig.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> تظهر إعدادات IPv4 وفق القيم المحددة.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: اختبار DNS</h3>
+<ol><li>افتح سطر الأوامر.</li><li>نفذ nslookup example.com.</li><li>اقرأ عنوان خادم DNS والنتيجة.</li><li>قارن النتيجة بمحاولة الوصول إلى عنوان IP مباشرة.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> فهم عملية تحويل اسم النطاق إلى عنوان.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 3: Subnetting</h3>
+<ol><li>ابدأ بالشبكة 192.168.10.0/24.</li><li>قسمها إلى شبكتين متساويتين.</li><li>حدد بادئة كل شبكة.</li><li>حدد عنوان الشبكة والبث والمضيفين.</li></ol>
+<div class="example"><pre>
+Subnet 1: 192.168.10.0/25
+Subnet 2: 192.168.10.128/25
+</pre></div>
+<div class="lab-result"><b>النتيجة:</b> شبكتان فرعيتان، لكل منهما 126 عنوان مضيف تقليدي قابل للاستخدام.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 4: تحليل الاتصال</h3>
+<ol><li>نفذ ping على البوابة الافتراضية.</li><li>نفذ nslookup على اسم نطاق.</li><li>نفذ tracert لتتبع المسار.</li><li>سجل الفرق بين نتائج الأوامر.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> تمييز مشكلات الوصول ومشكلات حل الأسماء ومشكلات المسار.</div>
+</div>
+</div>
+
+<div class="quiz" data-quiz="2">
+<h3>اختبار الوحدة الثانية</h3>
+<p class="quiz-intro">اختبر معلوماتك في IP والبروتوكولات والمنافذ.</p>
+<div class="question" data-answer="a" data-explain="IPv4 يتكون من 32 بت.">
+<h4>1. كم عدد البتات في IPv4؟</h4>
+<label class="option"><input type="radio" name="u2q1" value="a"> 32</label>
+<label class="option"><input type="radio" name="u2q1" value="b"> 64</label>
+<label class="option"><input type="radio" name="u2q1" value="c"> 128</label>
+</div>
+<div class="question" data-answer="c" data-explain="DNS يستخدم المنفذ 53، وقد يعمل عبر UDP أو TCP.">
+<h4>2. ما المنفذ المعروف لخدمة DNS؟</h4>
+<label class="option"><input type="radio" name="u2q2" value="a"> 80</label>
+<label class="option"><input type="radio" name="u2q2" value="b"> 443</label>
+<label class="option"><input type="radio" name="u2q2" value="c"> 53</label>
+</div>
+<div class="question" data-answer="b" data-explain="DHCP يوفر إعدادات IP تلقائياً للأجهزة.">
+<h4>3. ما الخدمة التي توزع عناوين IP تلقائياً؟</h4>
+<label class="option"><input type="radio" name="u2q3" value="a"> DNS</label>
+<label class="option"><input type="radio" name="u2q3" value="b"> DHCP</label>
+<label class="option"><input type="radio" name="u2q3" value="c"> FTP</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الوحدة الثالثة -->
+<!-- ================================================= -->
+
+<details class="np-module">
+<summary>
+ <span class="np-number">03</span>
+ <span class="np-module-title"><strong>البنية التحتية للشبكات</strong><small>Network Infrastructure</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+<p>تتناول هذه الوحدة عناصر البنية التحتية، وأجهزة التحويل والتوجيه، وتقسيم الشبكات، والاتصالات اللاسلكية والكابلات.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> فهم وظائف الأجهزة، وVLAN، والتوجيه، وNAT، وتقنيات الاتصال السلكي واللاسلكي.</div>
+
+<div class="lesson-list">
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">Switching وMAC Address</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>كيف يعمل السويتش؟</h4>
+<p>يستقبل السويتش الإطارات ويقرأ عنوان MAC المصدر ليتعلم أي جهاز يوجد خلف أي منفذ، ثم يستخدم جدول MAC لاتخاذ قرار تمرير الإطار.</p>
+<h4>عمليات السويتش الأساسية</h4>
+<ul><li>Learning: تعلم عناوين MAC.</li><li>Forwarding: تمرير الإطار إلى المنفذ المناسب.</li><li>Flooding: إرسال الإطار إلى عدة منافذ عند عدم معرفة وجهته، مع استثناء منفذ الاستقبال.</li><li>Filtering: عدم تمرير الإطار إلى منفذ غير مطلوب.</li></ul>
+<h4>Duplex وSpeed</h4>
+<p>تحدد السرعة ومعدل الازدواجية طريقة الاتصال بين الطرفين. عدم تطابق الإعدادات قد يؤدي إلى ضعف الأداء أو أخطاء.</p>
+<div class="tip">عناوين MAC تستخدم في طبقة ربط البيانات، بينما IP يستخدم في طبقة الشبكة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">VLAN وTrunk</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما هي VLAN؟</h4>
+<p>تقنية تسمح بتقسيم السويتش إلى شبكات محلية افتراضية منفصلة منطقياً، حتى لو كانت الأجهزة متصلة بالسويتش نفسه.</p>
+<h4>Access Port</h4><p>منفذ مخصص عادة لجهاز نهائي ضمن VLAN واحدة.</p>
+<h4>Trunk Port</h4><p>منفذ يحمل حركة مرور عدة VLANs بين أجهزة الشبكة، ويستخدم غالباً وسم 802.1Q.</p>
+<div class="example"><strong>مثال Cisco IOS تدريبي:</strong><pre>
+enable
+configure terminal
+vlan 10
+ name SALES
+vlan 20
+ name SUPPORT
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10
+interface fa0/24
+ switchport mode trunk
+</pre></div>
+<div class="tip">هذه أوامر تدريبية تتطلب التحقق من دعم الجهاز وطراز نظام التشغيل قبل تطبيقها.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">Routing والتوجيه</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما وظيفة الراوتر؟</h4>
+<p>يربط شبكات IP المختلفة ويستخدم جدول التوجيه لتحديد واجهة الخروج أو المسار التالي.</p>
+<h4>مصادر المسارات</h4>
+<ul><li>Connected Routes: شبكات متصلة مباشرة.</li><li>Static Routes: مسارات يضيفها المسؤول يدوياً.</li><li>Dynamic Routes: مسارات تتعلمها بروتوكولات التوجيه.</li><li>Default Route: مسار يستخدم عندما لا يوجد مسار أكثر تحديداً.</li></ul>
+<h4>مثال لمسار ثابت</h4>
+<div class="example"><pre>
+ip route 192.168.2.0 255.255.255.0 10.0.0.2
+</pre></div>
+<p>المثال يوضح صيغة Cisco IOS لإضافة مسار إلى شبكة بعيدة عبر عنوان Next Hop. لا تنفذه إلا بعد التأكد من تصميم الشبكة.</p>
+<h4>Inter-VLAN Routing</h4>
+<p>تحتاج الأجهزة في VLANs مختلفة إلى وظيفة توجيه من الطبقة الثالثة للتواصل فيما بينها، مثل راوتر أو سويتش Layer 3.</p>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">NAT وPAT</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>NAT</h4>
+<p>ترجمة عناوين IP من عنوان إلى آخر، وتستخدم في سيناريوهات مثل ربط الشبكات الخاصة بالشبكات الخارجية.</p>
+<h4>Static NAT</h4><p>ربط ثابت بين عنوان داخلي وعنوان خارجي.</p>
+<h4>Dynamic NAT</h4><p>تخصيص عنوان من مجموعة عناوين عامة متاحة.</p>
+<h4>PAT</h4><p>يسمح لعدة أجهزة بمشاركة عنوان عام واحد عادة باستخدام أرقام المنافذ للتمييز بين الجلسات.</p>
+<div class="example"><strong>مثال توضيحي:</strong><pre>
+PC1 192.168.1.10 ----\
+PC2 192.168.1.11 ----- Router ---- Public IP
+PC3 192.168.1.12 ----/
+</pre></div>
+<div class="tip">NAT ليس بديلاً كاملاً عن الجدار الناري، ولا ينبغي اعتباره وحده آلية أمنية كافية.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">الشبكات اللاسلكية وWi-Fi</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>مكونات الشبكة اللاسلكية</h4>
+<ul><li>Access Point: نقطة الوصول.</li><li>Wireless Controller: إدارة نقاط الوصول في بعض البيئات.</li><li>Wireless Client: جهاز المستخدم.</li><li>SSID: اسم الشبكة اللاسلكية.</li></ul>
+<h4>نطاقات التردد</h4>
+<p>تستخدم شبكات Wi-Fi نطاقات مثل 2.4GHz و5GHz و6GHz بحسب معيار الجهاز والتنظيم المحلي. تختلف النطاقات في التغطية والازدحام والقنوات والسرعات المتاحة.</p>
+<h4>الحماية</h4>
+<ul><li>استخدم WPA2 أو WPA3 وفق دعم الأجهزة.</li><li>استخدم كلمة مرور قوية.</li><li>حدّث البرامج الثابتة للأجهزة.</li><li>افصل شبكات الضيوف عن الشبكة الداخلية عند الحاجة.</li></ul>
+<div class="tip">اسم SSID ليس وسيلة حماية كافية بمفرده؛ استخدم التشفير والمصادقة والإعدادات الأمنية المناسبة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">6</span><span class="lesson-title">الكابلات والألياف الضوئية</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Twisted Pair</h4>
+<p>كابل نحاسي يحتوي على أزواج ملتفة، ويستخدم على نطاق واسع في Ethernet.</p>
+<h4>UTP وSTP</h4><p>UTP غير محمي بتدريع إضافي، بينما يحتوي STP على تدريع يساعد في بيئات التداخل وفق نوع الكابل وتركيبه.</p>
+<h4>Fiber Optic</h4>
+<p>ينقل البيانات باستخدام الضوء، ويستخدم في الروابط عالية السرعة والمسافات الطويلة، ويتوفر بنوعين شائعين:</p>
+<ul><li>Single-mode: مناسب عادة لمسافات أطول.</li><li>Multimode: يستخدم عادة لمسافات أقصر داخل المنشآت ومراكز البيانات.</li></ul>
+<h4>موصلات شائعة</h4>
+<table><tr><th>الموصل</th><th>الاستخدام</th></tr>
+<tr><td>RJ45</td><td>Ethernet النحاسي.</td></tr>
+<tr><td>LC</td><td>الألياف الضوئية.</td></tr>
+<tr><td>SC</td><td>الألياف الضوئية.</td></tr>
+<tr><td>ST</td><td>موصل ألياف تقليدي.</td></tr></table>
+<div class="tip">افحص نوع الكابل والموصل والمسافة ومواصفات الجهاز قبل اختيار وسيط الاتصال.</div>
+</div>
+</details>
+</div>
+
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة الثالثة</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: إنشاء VLAN</h3>
+<ol><li>أضف سويتشاً إلى بيئة المحاكاة.</li><li>أنشئ VLAN 10 وVLAN 20.</li><li>خصص منفذاً لكل VLAN.</li><li>صل جهازين في VLAN مختلفة.</li><li>اختبر الاتصال بينهما.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> لن يتواصل الجهازان بين VLANs المختلفة دون توجيه مناسب.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: إعداد Trunk</h3>
+<ol><li>أضف سويتشين.</li><li>أنشئ VLANs على الجهازين.</li><li>اربط السويتشين.</li><li>اضبط الرابط كـ Trunk.</li><li>تحقق من مرور VLANs المطلوبة.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> نقل حركة VLANs بين السويتشين عبر رابط واحد.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 3: Static Routing</h3>
+<ol><li>أنشئ شبكتين محليتين.</li><li>اربطهما براوترين أو راوتر مناسب.</li><li>اضبط عناوين الواجهات.</li><li>أضف المسارات الثابتة.</li><li>اختبر الاتصال بين الطرفين.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> وصول الأجهزة إلى الشبكة البعيدة بعد صحة المسارات.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 4: تحليل وسيط الاتصال</h3>
+<ol><li>قارن كابل النحاس بالألياف.</li><li>حدد الموصل المناسب لكل كابل.</li><li>اختر وسيطاً لربط غرفتين.</li><li>اكتب مبررات الاختيار.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> اختيار وسيط مناسب للسرعة والمسافة والبيئة.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="3">
+<h3>اختبار الوحدة الثالثة</h3>
+<p class="quiz-intro">اختبر فهمك للبنية التحتية للشبكات.</p>
+<div class="question" data-answer="a" data-explain="VLAN تقسم الشبكة المحلية منطقياً إلى نطاقات منفصلة.">
+<h4>1. ما الهدف الأساسي من VLAN؟</h4>
+<label class="option"><input type="radio" name="u3q1" value="a"> تقسيم الشبكة منطقياً</label>
+<label class="option"><input type="radio" name="u3q1" value="b"> زيادة مساحة التخزين</label>
+<label class="option"><input type="radio" name="u3q1" value="c"> تشفير ملفات الحاسب</label>
+</div>
+<div class="question" data-answer="b" data-explain="الراوتر يستخدم جدول التوجيه لإرسال الحزم بين الشبكات.">
+<h4>2. ما الجهاز المسؤول عادة عن ربط شبكات IP؟</h4>
+<label class="option"><input type="radio" name="u3q2" value="a"> Patch Panel</label>
+<label class="option"><input type="radio" name="u3q2" value="b"> Router</label>
+<label class="option"><input type="radio" name="u3q2" value="c"> Access Point فقط</label>
+</div>
+<div class="question" data-answer="c" data-explain="PAT يسمح لعدة أجهزة بمشاركة عنوان عام باستخدام أرقام المنافذ.">
+<h4>3. ما التقنية التي تسمح لعدة أجهزة بمشاركة عنوان عام؟</h4>
+<label class="option"><input type="radio" name="u3q3" value="a"> STP</label>
+<label class="option"><input type="radio" name="u3q3" value="b"> VLAN</label>
+<label class="option"><input type="radio" name="u3q3" value="c"> PAT</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الوحدة الرابعة -->
+<!-- ================================================= -->
+
+<details class="np-module">
+<summary>
+ <span class="np-number">04</span>
+ <span class="np-module-title"><strong>خدمات الشبكات والعمليات</strong><small>Network Services and Operations</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+<p>تتعلم في هذه الوحدة كيف تعمل خدمات الشبكة اليومية، وكيفية مراقبة الشبكات وتوثيقها وضمان استمرارية الخدمات.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> فهم DHCP وDNS والمراقبة والسجلات والتوثيق والتوافر والنسخ الاحتياطي.</div>
+
+<div class="lesson-list">
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">خدمة DHCP</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما هي DHCP؟</h4>
+<p>خدمة توزيع إعدادات IP تلقائياً للأجهزة، وتشمل العنوان والقناع والبوابة وخادم DNS وغيرها من الخيارات.</p>
+<h4>مراحل DORA</h4>
+<table><tr><th>المرحلة</th><th>المعنى</th></tr>
+<tr><td>Discover</td><td>العميل يبحث عن خادم DHCP.</td></tr>
+<tr><td>Offer</td><td>الخادم يعرض إعدادات عنوان.</td></tr>
+<tr><td>Request</td><td>العميل يطلب العنوان المعروض.</td></tr>
+<tr><td>Acknowledge</td><td>الخادم يؤكد التخصيص.</td></tr></table>
+<h4>مفاهيم مهمة</h4>
+<ul><li>Scope: نطاق العناوين المتاحة.</li><li>Lease: مدة تأجير العنوان.</li><li>Reservation: حجز عنوان لجهاز محدد.</li><li>Exclusion: استثناء عناوين من التوزيع.</li></ul>
+<div class="tip">إذا حصل الجهاز على عنوان يبدأ بـ 169.254 في بيئة IPv4، فقد يكون لم يتمكن من الوصول إلى خادم DHCP. افحص السبب قبل افتراضه.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">خدمة DNS</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>وظيفة DNS</h4>
+<p>يترجم أسماء النطاقات إلى سجلات ومعلومات تساعد التطبيقات على تحديد وجهة الخدمة.</p>
+<h4>سجلات DNS الشائعة</h4>
+<table><tr><th>السجل</th><th>الوظيفة</th></tr>
+<tr><td>A</td><td>اسم إلى عنوان IPv4.</td></tr>
+<tr><td>AAAA</td><td>اسم إلى عنوان IPv6.</td></tr>
+<tr><td>CNAME</td><td>اسم مستعار لاسم آخر.</td></tr>
+<tr><td>MX</td><td>تحديد خوادم البريد.</td></tr>
+<tr><td>NS</td><td>خوادم الأسماء للنطاق.</td></tr>
+<tr><td>TXT</td><td>بيانات نصية تستخدم لأغراض متعددة.</td></tr>
+<tr><td>PTR</td><td>الاستعلام العكسي.</td></tr></table>
+<h4>أوامر فحص DNS</h4>
+<div class="example"><pre>
+nslookup example.com
+nslookup -type=MX example.com
+ipconfig /displaydns
+ipconfig /flushdns
+</pre></div>
+<div class="tip">إذا كان الاتصال بعنوان IP يعمل بينما اسم النطاق لا يعمل، افحص DNS وإعداداته.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">مراقبة الشبكات والأداء</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>لماذا نراقب الشبكة؟</h4>
+<ul><li>اكتشاف الأعطال مبكراً.</li><li>قياس استخدام الروابط.</li><li>متابعة زمن الاستجابة وفقد الحزم.</li><li>تحديد الاختناقات.</li><li>التخطيط لزيادة السعة.</li></ul>
+<h4>مؤشرات الأداء</h4>
+<table><tr><th>المؤشر</th><th>المعنى</th></tr>
+<tr><td>Bandwidth</td><td>السعة النظرية أو المتاحة للرابط.</td></tr>
+<tr><td>Throughput</td><td>معدل البيانات المنقولة فعلياً.</td></tr>
+<tr><td>Latency</td><td>زمن انتقال البيانات.</td></tr>
+<tr><td>Jitter</td><td>تغير زمن التأخير.</td></tr>
+<tr><td>Packet Loss</td><td>الحزم التي لا تصل إلى وجهتها.</td></tr></table>
+<h4>أدوات المراقبة</h4>
+<p>يمكن استخدام SNMP وSyslog وNetFlow وأدوات المراقبة المركزية بحسب بيئة المؤسسة.</p>
+<div class="tip">ارتفاع Bandwidth لا يعني بالضرورة أن Throughput الفعلي سيكون مساوياً له.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">السجلات والتوثيق</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Logging</h4>
+<p>تسجيل الأحداث يساعد على معرفة ما حدث ومتى حدث وعلى أي جهاز، ويفيد في التحقيق واستكشاف الأعطال.</p>
+<h4>Syslog</h4><p>آلية شائعة لإرسال رسائل السجلات من الأجهزة إلى خادم مركزي.</p>
+<h4>توثيق الشبكة</h4>
+<ul><li>مخطط الشبكة الفيزيائي والمنطقي.</li><li>جدول عناوين IP.</li><li>سجل الأجهزة ومواقعها.</li><li>إصدارات البرامج الثابتة.</li><li>إجراءات النسخ الاحتياطي والتغيير.</li><li>جهات الاتصال ومسؤوليات الدعم.</li></ul>
+<div class="tip">التوثيق المحدث يقلل زمن استكشاف الأعطال ويمنع الاعتماد على ذاكرة شخص واحد.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">التوافر والاعتمادية والتعافي</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>High Availability</h4>
+<p>تصميم الأنظمة لتقليل الانقطاع باستخدام التكرار ومراقبة الحالة وآليات التحويل إلى مكونات بديلة.</p>
+<h4>Redundancy</h4><p>توفير مكونات أو مسارات بديلة لتقليل نقطة الفشل الواحدة.</p>
+<h4>Backup وDisaster Recovery</h4>
+<ul><li>نسخ احتياطي للإعدادات والبيانات.</li><li>اختبار استعادة النسخ.</li><li>توثيق خطة التعافي.</li><li>تحديد أولويات الخدمات.</li><li>مراجعة RTO وRPO وفق احتياج العمل.</li></ul>
+<table><tr><th>المفهوم</th><th>المعنى</th></tr>
+<tr><td>RTO</td><td>المدة المستهدفة لاستعادة الخدمة.</td></tr>
+<tr><td>RPO</td><td>الحد المستهدف لفقد البيانات زمنياً.</td></tr></table>
+<div class="tip">وجود نسخة احتياطية دون اختبار الاستعادة لا يضمن القدرة على استرجاع الخدمة.</div>
+</div>
+</details>
+</div>
+
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة الرابعة</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: فحص DHCP</h3>
+<ol><li>افتح جهاز Windows تجريبياً.</li><li>نفذ ipconfig /all.</li><li>حدد DHCP Enabled وDHCP Server.</li><li>افحص عنوان IP والبوابة ومدة التأجير.</li><li>استخدم ipconfig /renew عند الحاجة في بيئة مصرح بها.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> فهم مصدر إعدادات IP وآلية التجديد.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: تحليل DNS</h3>
+<ol><li>نفذ nslookup example.com.</li><li>استعلم عن سجل MX لنطاق تدريبي.</li><li>افحص ذاكرة DNS المحلية.</li><li>قارن النتائج.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> قراءة استعلامات DNS وسجلاته.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 3: مراقبة الأداء</h3>
+<ol><li>نفذ ping إلى البوابة.</li><li>سجل متوسط زمن الاستجابة.</li><li>نفذ tracert إلى وجهة عامة.</li><li>قارن النتائج في أوقات مختلفة.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> التمييز بين التأخير وفقد الحزم ومشكلات المسار.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 4: توثيق شبكة</h3>
+<ol><li>أنشئ جدولاً للأجهزة.</li><li>سجل اسم الجهاز وعنوانه وموقعه.</li><li>ارسم مخطط اتصال مبسطاً.</li><li>وثق نسخة الإعدادات وتاريخها.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> إنشاء وثيقة تشغيل أولية لشبكة صغيرة.</div>
+</div>
+</div>
+
+<div class="quiz" data-quiz="4">
+<h3>اختبار الوحدة الرابعة</h3>
+<p class="quiz-intro">أسئلة في خدمات الشبكة والتشغيل.</p>
+<div class="question" data-answer="a" data-explain="DORA هي Discover وOffer وRequest وAcknowledge.">
+<h4>1. ما الترتيب الصحيح لعملية DHCP؟</h4>
+<label class="option"><input type="radio" name="u4q1" value="a"> Discover, Offer, Request, Acknowledge</label>
+<label class="option"><input type="radio" name="u4q1" value="b"> Request, Discover, Offer, Acknowledge</label>
+<label class="option"><input type="radio" name="u4q1" value="c"> Offer, Request, Discover, Acknowledge</label>
+</div>
+<div class="question" data-answer="b" data-explain="سجل A يربط اسم النطاق بعنوان IPv4.">
+<h4>2. أي سجل DNS يربط الاسم بعنوان IPv4؟</h4>
+<label class="option"><input type="radio" name="u4q2" value="a"> MX</label>
+<label class="option"><input type="radio" name="u4q2" value="b"> A</label>
+<label class="option"><input type="radio" name="u4q2" value="c"> PTR</label>
+</div>
+<div class="question" data-answer="c" data-explain="RTO يحدد المدة المستهدفة لاستعادة الخدمة.">
+<h4>3. ما معنى RTO؟</h4>
+<label class="option"><input type="radio" name="u4q3" value="a"> حجم النسخة الاحتياطية</label>
+<label class="option"><input type="radio" name="u4q3" value="b"> عنوان جهاز الشبكة</label>
+<label class="option"><input type="radio" name="u4q3" value="c"> المدة المستهدفة لاستعادة الخدمة</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الوحدة الخامسة -->
+<!-- ================================================= -->
+
+<details class="np-module">
+<summary>
+ <span class="np-number">05</span>
+ <span class="np-module-title"><strong>أمن الشبكات</strong><small>Network Security</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+<p>تتناول هذه الوحدة المبادئ الأمنية الأساسية ووسائل التحكم بالوصول والجدران النارية والتشفير وأمن الشبكات اللاسلكية.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> فهم التهديدات والمخاطر، وشرح عناصر الحماية، والتعرف على أدوات وتقنيات تأمين الشبكات.</div>
+
+<div class="lesson-list">
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">مبادئ أمن المعلومات</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>CIA Triad</h4>
+<table><tr><th>المبدأ</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td>Confidentiality</td><td>السرية</td><td>منع الوصول غير المصرح.</td></tr>
+<tr><td>Integrity</td><td>السلامة</td><td>منع تعديل البيانات دون تصريح.</td></tr>
+<tr><td>Availability</td><td>التوافر</td><td>إبقاء الخدمة متاحة للمستخدمين.</td></tr></table>
+<h4>مفاهيم أخرى</h4>
+<ul><li>Authentication: التحقق من الهوية.</li><li>Authorization: تحديد الصلاحيات.</li><li>Accounting: تسجيل الأنشطة.</li><li>Least Privilege: منح أقل صلاحية لازمة.</li><li>Defense in Depth: طبقات متعددة من الحماية.</li></ul>
+<div class="tip">المصادقة تجيب عن سؤال: من أنت؟ والتفويض يجيب عن سؤال: ماذا يسمح لك أن تفعل؟</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">التهديدات والهجمات الشبكية</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>أنواع التهديدات</h4>
+<ul><li>Phishing: رسائل احتيالية لخداع المستخدم.</li><li>Malware: برمجيات ضارة.</li><li>Ransomware: برمجيات ابتزاز تشفر البيانات.</li><li>DoS/DDoS: تعطيل الخدمة بإغراق الموارد.</li><li>Man-in-the-Middle: اعتراض الاتصال بين أطرافه.</li><li>Spoofing: انتحال هوية أو عنوان.</li><li>Social Engineering: استغلال العامل البشري.</li></ul>
+<h4>تقليل المخاطر</h4>
+<ul><li>تحديث الأنظمة والأجهزة.</li><li>تطبيق المصادقة متعددة العوامل.</li><li>تقسيم الشبكة.</li><li>مراقبة السجلات والتنبيهات.</li><li>تدريب المستخدمين.</li><li>تطبيق نسخ احتياطية مختبرة.</li></ul>
+<div class="tip">تبدأ الحماية الفعالة بتحديد الأصول والتهديدات والمخاطر، ثم اختيار ضوابط مناسبة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">Firewall وIDS وIPS</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Firewall</h4>
+<p>جهاز أو نظام يطبق قواعد للتحكم في حركة المرور بين مناطق الشبكة، وقد يعمل وفق عناوين IP والمنافذ وحالة الاتصال والتطبيقات.</p>
+<h4>IDS</h4><p>نظام كشف التسلل يراقب النشاط ويصدر تنبيهات عند اكتشاف أنماط مشبوهة.</p>
+<h4>IPS</h4><p>نظام منع التسلل يستطيع اتخاذ إجراء لمنع حركة المرور المصنفة كتهديد وفق إعداداته.</p>
+<table><tr><th>الأداة</th><th>الدور</th></tr>
+<tr><td>Firewall</td><td>تطبيق سياسات المرور.</td></tr>
+<tr><td>IDS</td><td>كشف النشاط المشبوه والتنبيه.</td></tr>
+<tr><td>IPS</td><td>كشف النشاط ومنعه وفق السياسة.</td></tr></table>
+<div class="tip">قد تعمل هذه الأدوات معاً؛ لا توجد أداة واحدة تغني عن بقية ضوابط الأمن.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">VPN والتشفير</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>ما هي VPN؟</h4>
+<p>تقنية تنشئ اتصالاً افتراضياً آمناً عبر شبكة أخرى، وتستخدم لربط المستخدمين عن بعد أو ربط مواقع المؤسسات.</p>
+<h4>أنواع الاستخدام</h4>
+<ul><li>Remote Access VPN: ربط مستخدم بعيد بشبكة المؤسسة.</li><li>Site-to-Site VPN: ربط شبكتين أو موقعين.</li></ul>
+<h4>مفاهيم التشفير</h4>
+<ul><li>Symmetric Encryption: مفتاح مشترك للتشفير وفك التشفير.</li><li>Asymmetric Encryption: زوج من المفاتيح العامة والخاصة.</li><li>Hashing: بصمة رقمية للتحقق من سلامة البيانات.</li><li>Digital Certificate: شهادة تربط هوية بمفتاح عام وفق جهة إصدار موثوقة.</li></ul>
+<div class="tip">VPN لا تعني تلقائياً أن كل مخاطر الجهاز أو الشبكة قد اختفت؛ يجب تأمين الطرفيات والتحقق من الهوية أيضاً.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">تأمين الشبكات اللاسلكية</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>وسائل الحماية</h4>
+<ul><li>استخدام WPA2 أو WPA3 وفق دعم الأجهزة.</li><li>تعطيل البروتوكولات القديمة غير الآمنة.</li><li>استخدام كلمة مرور قوية وفريدة.</li><li>تحديث نقطة الوصول.</li><li>فصل شبكة الضيوف.</li><li>مراقبة الأجهزة المتصلة.</li></ul>
+<h4>إدارة الوصول</h4>
+<p>يمكن استخدام مصادقة مؤسسية تعتمد على خادم مثل RADIUS في البيئات المناسبة، بدلاً من الاعتماد على كلمة مرور مشتركة واحدة.</p>
+<div class="tip">إخفاء اسم الشبكة لا يمثل بديلاً عن التشفير والمصادقة الصحيحة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">6</span><span class="lesson-title">التحكم بالوصول وتقسيم الشبكة</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>Access Control</h4>
+<p>تحدد سياسات التحكم بالوصول من يستطيع استخدام الموارد والخدمات، وتحت أي شروط.</p>
+<h4>تقسيم الشبكة</h4>
+<p>يمكن فصل أجهزة المستخدمين والخوادم والضيوف وأنظمة الإدارة في شبكات أو مناطق مختلفة، ثم السماح فقط بالتدفقات المطلوبة.</p>
+<h4>ممارسات مهمة</h4>
+<ul><li>استخدم حسابات فردية بدلاً من الحسابات المشتركة.</li><li>فعّل MFA للخدمات الحساسة.</li><li>راجع الصلاحيات دورياً.</li><li>افصل شبكة الضيوف عن الأنظمة الداخلية.</li><li>احتفظ بسجلات الوصول والتغييرات.</li></ul>
+<div class="tip">الهدف من التقسيم هو تقليل نطاق التأثير في حال اختراق جهاز أو حساب.</div>
+</div>
+</details>
+</div>
+
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة الخامسة</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: تصميم سياسة Firewall</h3>
+<ol><li>أنشئ مخططاً لشبكة داخلية وشبكة ضيوف.</li><li>حدد الخدمات المطلوبة بين المناطق.</li><li>اكتب قواعد السماح والمنع.</li><li>راجع مبدأ أقل صلاحية.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> جدول سياسة يوضح مصدر الاتصال ووجهته والخدمة والقرار.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: تحليل سجل أمني</h3>
+<ol><li>استخدم سجلاً تدريبياً أو بيانات تجريبية.</li><li>حدد وقت الحدث ومصدره ووجهته.</li><li>ابحث عن محاولات دخول فاشلة متكررة.</li><li>صنف الحدث ودوّن إجراء الاستجابة.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> تقرير قصير يشرح الحدث والمؤشرات والإجراء المناسب.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 3: تقسيم الشبكة</h3>
+<ol><li>صمم VLAN للمستخدمين.</li><li>صمم VLAN للخوادم.</li><li>صمم شبكة للضيوف.</li><li>حدد قواعد الاتصال المسموح.</li><li>اختبر التصميم في محاكاة.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> مخطط منطقي يفصل المناطق ويقلل الوصول غير الضروري.</div>
+</div>
+<div class="lab-card">
+<h3>مختبر 4: مراجعة أمن Wi-Fi</h3>
+<ol><li>افحص إعدادات نقطة وصول تملكها أو لديك تصريح بإدارتها.</li><li>تحقق من نوع التشفير.</li><li>راجع كلمة المرور وإعدادات الإدارة.</li><li>افحص تحديثات البرامج الثابتة.</li><li>راجع عزل شبكة الضيوف.</li></ol>
+<div class="lab-result"><b>النتيجة:</b> قائمة مراجعة أمنية مع توصيات تحسين.</div>
+</div>
+</div>
+
+<div class="quiz" data-quiz="5">
+<h3>اختبار الوحدة الخامسة</h3>
+<p class="quiz-intro">أسئلة في مفاهيم حماية الشبكات.</p>
+<div class="question" data-answer="a" data-explain="Confidentiality تعني حماية المعلومات من الاطلاع غير المصرح به.">
+<h4>1. ماذا تعني Confidentiality؟</h4>
+<label class="option"><input type="radio" name="u5q1" value="a"> السرية</label>
+<label class="option"><input type="radio" name="u5q1" value="b"> التوافر</label>
+<label class="option"><input type="radio" name="u5q1" value="c"> الأداء</label>
+</div>
+<div class="question" data-answer="c" data-explain="IDS يكتشف النشاط المشبوه ويصدر تنبيهات.">
+<h4>2. ما وظيفة IDS الأساسية؟</h4>
+<label class="option"><input type="radio" name="u5q2" value="a"> توزيع IP</label>
+<label class="option"><input type="radio" name="u5q2" value="b"> توجيه الحزم</label>
+<label class="option"><input type="radio" name="u5q2" value="c"> كشف النشاط المشبوه</label>
+</div>
+<div class="question" data-answer="b" data-explain="MFA تضيف أكثر من عامل للتحقق من هوية المستخدم.">
+<h4>3. ما الفائدة من MFA؟</h4>
+<label class="option"><input type="radio" name="u5q3" value="a"> زيادة سرعة الإنترنت</label>
+<label class="option"><input type="radio" name="u5q3" value="b"> تعزيز التحقق من الهوية</label>
+<label class="option"><input type="radio" name="u5q3" value="c"> زيادة حجم القرص</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الوحدة السادسة -->
+<!-- ================================================= -->
+
+<details class="np-module">
+<summary>
+ <span class="np-number">06</span>
+ <span class="np-module-title"><strong>استكشاف الأعطال والمراجعة النهائية</strong><small>Troubleshooting and Exam Preparation</small></span>
+ <span class="np-arrow">⌄</span>
+</summary>
+<div class="np-module-content">
+<p>تجمع هذه الوحدة المهارات التي تعلمتها وتطبقها على سيناريوهات الأعطال، وتساعدك على اتباع منهجية واضحة في التشخيص والحل.</p>
+<div class="np-objective"><strong>أهداف الوحدة:</strong> اتباع منهجية Troubleshooting، واستخدام أدوات الفحص، وتحليل الأعراض، والتحقق من الحل وتوثيقه.</div>
+
+<div class="lesson-list">
+<details class="lesson">
+<summary><span class="lesson-num">1</span><span class="lesson-title">منهجية استكشاف الأعطال</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>خطوات Troubleshooting</h4>
+<ol>
+<li>تحديد المشكلة وجمع المعلومات.</li>
+<li>وضع نظرية للسبب المحتمل.</li>
+<li>اختبار النظرية.</li>
+<li>وضع خطة عمل وتحديد أثرها.</li>
+<li>تنفيذ الحل أو التصعيد عند الحاجة.</li>
+<li>التحقق من الوظيفة الكاملة وتطبيق إجراءات وقائية.</li>
+<li>توثيق النتائج والإجراءات.</li>
+</ol>
+<h4>جمع المعلومات</h4>
+<ul><li>ما الذي توقف عن العمل؟</li><li>متى بدأت المشكلة؟</li><li>هل تؤثر على مستخدم واحد أم عدة مستخدمين؟</li><li>هل حدث تغيير حديث في الشبكة؟</li><li>هل توجد رسائل خطأ أو مؤشرات في السجلات؟</li></ul>
+<div class="tip">لا تبدأ بتغيير عدة إعدادات دفعة واحدة؛ قد تفقد القدرة على تحديد سبب المشكلة الحقيقي.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">2</span><span class="lesson-title">أدوات وأوامر تشخيص الشبكة</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>أوامر Windows</h4>
+<div class="example"><pre>
+ipconfig /all
+ping 192.168.1.1
+tracert example.com
+nslookup example.com
+netstat -ano
+arp -a
+route print
+</pre></div>
+<h4>أوامر Linux الشائعة</h4>
+<div class="example"><pre>
+ip addr
+ip route
+ping -c 4 192.168.1.1
+traceroute example.com
+dig example.com
+ss -tuln
+ip neigh
+</pre></div>
+<h4>ماذا تفعل الأوامر؟</h4>
+<table><tr><th>الأمر</th><th>الغرض</th></tr>
+<tr><td>ping</td><td>اختبار الوصول باستخدام ICMP عند السماح به.</td></tr>
+<tr><td>tracert / traceroute</td><td>عرض مسار الحزم عبر الشبكة.</td></tr>
+<tr><td>ipconfig / ip addr</td><td>عرض إعدادات عناوين الشبكة.</td></tr>
+<tr><td>nslookup / dig</td><td>الاستعلام عن DNS.</td></tr>
+<tr><td>netstat / ss</td><td>عرض الاتصالات والمنافذ.</td></tr>
+<tr><td>arp -a / ip neigh</td><td>عرض معلومات الجيران في الشبكة المحلية.</td></tr>
+</table>
+<div class="tip">قد تمنع سياسات الشبكة بعض اختبارات ICMP، لذلك فشل ping وحده لا يثبت دائماً أن الخدمة غير متاحة.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">3</span><span class="lesson-title">تشخيص مشاكل IP وDNS وDHCP</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>مشكلة IP</h4>
+<p>تحقق من العنوان والقناع والبوابة وعدم وجود تعارض في العناوين.</p>
+<h4>مشكلة DHCP</h4>
+<p>تحقق من توفر الخادم والنطاق وعدم نفاد العناوين ووجود اتصال بين العميل والخادم.</p>
+<h4>مشكلة DNS</h4>
+<p>اختبر الوصول باستخدام عنوان IP ثم افحص الاستعلامات وسجلات DNS وخادم الأسماء المهيأ.</p>
+<h4>تسلسل فحص مقترح</h4>
+<div class="example"><pre>
+1. Check local IP configuration
+2. Ping loopback
+3. Ping local IP
+4. Ping default gateway
+5. Test remote IP
+6. Test DNS lookup
+7. Test application service
+</pre></div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">4</span><span class="lesson-title">مشاكل الاتصال السلكي واللاسلكي</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>مشاكل الاتصال السلكي</h4>
+<ul><li>كابل تالف أو غير موصول جيداً.</li><li>منفذ غير نشط.</li><li>عدم تطابق السرعة أو Duplex.</li><li>إعداد VLAN خاطئ.</li><li>تداخل أو مشاكل في التمديد.</li></ul>
+<h4>مشاكل Wi-Fi</h4>
+<ul><li>ضعف الإشارة أو المسافة.</li><li>ازدحام القنوات.</li><li>تداخل الترددات.</li><li>كلمة مرور أو طريقة مصادقة غير صحيحة.</li><li>إعداد DHCP أو VLAN غير صحيح.</li></ul>
+<div class="tip">ابدأ بالفحص الفيزيائي ثم انتقل إلى إعدادات الطبقات الأعلى؛ هذا يوفر وقت التشخيص في كثير من الحالات.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">5</span><span class="lesson-title">تحليل سيناريوهات الشبكة</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>السيناريو الأول: جهاز لا يصل إلى الإنترنت</h4>
+<p>افحص حالة الرابط وعنوان IP والقناع والبوابة. اختبر الوصول إلى البوابة ثم إلى عنوان خارجي، وبعد ذلك اختبر DNS.</p>
+<h4>السيناريو الثاني: جهاز واحد لا يصل إلى الخادم</h4>
+<p>قارن إعدادات الجهاز بجهاز يعمل بصورة صحيحة. افحص VLAN والسياسات والمسارات والجدار الناري.</p>
+<h4>السيناريو الثالث: بطء في تطبيق الشبكة</h4>
+<p>قِس التأخير وفقد الحزم واستخدام الرابط وحالة الخوادم، ثم قارن النتائج بخط أساس معروف.</p>
+<div class="tip">وثّق الأعراض والاختبارات والنتيجة النهائية، ولا تكتف بكتابة أن المشكلة تم حلها.</div>
+</div>
+</details>
+
+<details class="lesson">
+<summary><span class="lesson-num">6</span><span class="lesson-title">المراجعة النهائية والاستعداد للاختبار</span><span class="np-arrow">⌄</span></summary>
+<div class="lesson-body">
+<h4>قائمة مراجعة الطالب</h4>
+<ul>
+<li>أفهم نموذج OSI ووظائف طبقاته.</li>
+<li>أميز بين LAN وWAN وWLAN.</li>
+<li>أفهم IPv4 وIPv6 وSubnetting.</li>
+<li>أعرف وظائف DNS وDHCP وNAT.</li>
+<li>أميز بين TCP وUDP والمنافذ.</li>
+<li>أفهم Switching وRouting وVLAN.</li>
+<li>أعرف أساسيات Wi-Fi ووسائط الاتصال.</li>
+<li>أفهم مفاهيم أمن الشبكات.</li>
+<li>أستخدم أدوات استكشاف الأعطال.</li>
+<li>أستطيع توثيق نتائج المختبرات.</li>
+</ul>
+<h4>خطة مراجعة مقترحة</h4>
+<table><tr><th>اليوم</th><th>المراجعة</th></tr>
+<tr><td>1</td><td>أساسيات الشبكات وOSI.</td></tr>
+<tr><td>2</td><td>IP وSubnetting وProtocols.</td></tr>
+<tr><td>3</td><td>Switching وRouting والبنية التحتية.</td></tr>
+<tr><td>4</td><td>DHCP وDNS وعمليات الشبكة.</td></tr>
+<tr><td>5</td><td>أمن الشبكات.</td></tr>
+<tr><td>6</td><td>المختبرات واستكشاف الأعطال.</td></tr>
+<tr><td>7</td><td>مراجعة شاملة واختبار تجريبي.</td></tr></table>
+<div class="tip">لا تعتمد على حفظ الإجابات فقط؛ حاول تفسير سبب صحة كل إجابة وتطبيق المفهوم في مختبر.</div>
+</div>
+</details>
+</div>
+
+<h4 style="color:var(--light);margin-top:30px">مختبرات الوحدة السادسة</h4>
+<div class="lab-list">
+<div class="lab-card">
+<h3>مختبر 1: جهاز لا يحصل على IP</h3>
+<ol><li>افحص إعدادات الجهاز باستخدام ipconfig /all.</li><li>تحقق من حالة DHCP.</li><li>تحقق من الكابل أو الاتصال اللاسلكي.</li><li>افحص الوصول إلى خادم DHCP.</li><li>سجل السبب والحل.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> تقرير تشخيصي يحدد سبب عدم حصول الجهاز على عنوان.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 2: مشكلة DNS</h3>
+<ol><li>اختبر الوصول إلى البوابة.</li><li>اختبر عنوان IP لوجهة معروفة ومصرح بها.</li><li>نفذ nslookup لاسم النطاق.</li><li>قارن نتيجة الاستعلام بإعداد DNS.</li><li>حدد نقطة الخلل المحتملة.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> التمييز بين مشكلة اتصال ومشكلة حل أسماء.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 3: انقطاع اتصال بين شبكتين</h3>
+<ol><li>افحص عناوين الواجهات.</li><li>افحص جدول التوجيه.</li><li>اختبر الوصول إلى Next Hop.</li><li>راجع المسارات وقواعد المرور.</li><li>وثق الحل واختبر الاتصال النهائي.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> تحديد الخلل في التوجيه أو إعدادات الاتصال.</p>
+</div>
+<div class="lab-card">
+<h3>مختبر 4: تقرير Troubleshooting</h3>
+<ol><li>اختر مشكلة تدريبية.</li><li>سجل الأعراض ووقت البداية.</li><li>اكتب فرضيتين على الأقل.</li><li>اختبر كل فرضية.</li><li>وثق الحل والتحقق والإجراء الوقائي.</li></ol>
+<p class="lab-result"><b>النتيجة:</b> تقرير فني منظم قابل للمراجعة.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="6">
+<h3>اختبار الوحدة السادسة</h3>
+<p class="quiz-intro">اختبر مهارات التشخيص وحل المشكلات.</p>
+<div class="question" data-answer="b" data-explain="يبدأ العمل بتحديد المشكلة وجمع المعلومات قبل اختيار الحل.">
+<h4>1. ما أول خطوة في منهجية Troubleshooting؟</h4>
+<label class="option"><input type="radio" name="u6q1" value="a"> تغيير جميع الإعدادات</label>
+<label class="option"><input type="radio" name="u6q1" value="b"> تحديد المشكلة وجمع المعلومات</label>
+<label class="option"><input type="radio" name="u6q1" value="c"> إعادة تشغيل جميع الأجهزة</label>
+</div>
+<div class="question" data-answer="a" data-explain="nslookup يستخدم للاستعلام عن DNS وفحص حل أسماء النطاقات.">
+<h4>2. ما الأمر المستخدم لاختبار استعلام DNS؟</h4>
+<label class="option"><input type="radio" name="u6q2" value="a"> nslookup</label>
+<label class="option"><input type="radio" name="u6q2" value="b"> mkdir</label>
+<label class="option"><input type="radio" name="u6q2" value="c"> format</label>
+</div>
+<div class="question" data-answer="c" data-explain="بعد تنفيذ الحل يجب التحقق من عمل الخدمة وتوثيق النتائج.">
+<h4>3. ماذا يجب أن يحدث بعد تطبيق الحل؟</h4>
+<label class="option"><input type="radio" name="u6q3" value="a"> إغلاق المشكلة دون اختبار</label>
+<label class="option"><input type="radio" name="u6q3" value="b"> حذف السجلات</label>
+<label class="option"><input type="radio" name="u6q3" value="c"> التحقق من الوظيفة وتوثيق النتائج</label>
+</div>
+<button class="quiz-btn" type="button">تصحيح الاختبار</button>
+<div class="quiz-result" aria-live="polite"></div>
+</div>
+</div>
+</details>
+
+<!-- ================================================= -->
+<!-- الاختبار النهائي -->
+<!-- ================================================= -->
+
+<section class="np-heading">
+<h2>الاختبار النهائي الشامل</h2>
+<p>اختبر مجموعة من المفاهيم التي تناولتها الوحدات الست.</p>
+</section>
+
+<div class="quiz" id="finalQuiz">
+<h3>CompTIA Network+ — Final Practice Test</h3>
+<p class="quiz-intro">اختبار تدريبي قصير من 10 أسئلة. تظهر لك النتيجة والتفسير بعد التصحيح.</p>
+
+<div class="question" data-answer="b" data-explain="الراوتر يربط شبكات IP مختلفة ويستخدم جدول التوجيه.">
+<h4>1. ما الجهاز الذي يربط شبكات IP مختلفة؟</h4>
+<label class="option"><input type="radio" name="fq1" value="a"> Switch</label>
+<label class="option"><input type="radio" name="fq1" value="b"> Router</label>
+<label class="option"><input type="radio" name="fq1" value="c"> Repeater</label>
+</div>
+
+<div class="question" data-answer="a" data-explain="HTTPS يستخدم المنفذ TCP 443 افتراضياً.">
+<h4>2. ما المنفذ الافتراضي الشائع لـ HTTPS؟</h4>
+<label class="option"><input type="radio" name="fq2" value="a"> 443</label>
+<label class="option"><input type="radio" name="fq2" value="b"> 21</label>
+<label class="option"><input type="radio" name="fq2" value="c"> 25</label>
+</div>
+
+<div class="question" data-answer="c" data-explain="DNS يحول أسماء النطاقات إلى معلومات مثل عناوين IP.">
+<h4>3. ما وظيفة DNS؟</h4>
+<label class="option"><input type="radio" name="fq3" value="a"> توزيع الطاقة</label>
+<label class="option"><input type="radio" name="fq3" value="b"> تشفير الأقراص</label>
+<label class="option"><input type="radio" name="fq3" value="c"> حل أسماء النطاقات</label>
+</div>
+
+<div class="question" data-answer="b" data-explain="VLAN تستخدم لتقسيم الشبكة المحلية منطقياً.">
+<h4>4. ما الهدف من VLAN؟</h4>
+<label class="option"><input type="radio" name="fq4" value="a"> زيادة سرعة المعالج</label>
+<label class="option"><input type="radio" name="fq4" value="b"> تقسيم الشبكة منطقياً</label>
+<label class="option"><input type="radio" name="fq4" value="c"> استبدال DNS</label>
+</div>
+
+<div class="question" data-answer="a" data-explain="DHCP يوفر إعدادات IP تلقائياً للأجهزة.">
+<h4>5. أي خدمة توزع عناوين IP تلقائياً؟</h4>
+<label class="option"><input type="radio" name="fq5" value="a"> DHCP</label>
+<label class="option"><input type="radio" name="fq5" value="b"> SMTP</label>
+<label class="option"><input type="radio" name="fq5" value="c"> SSH</label>
+</div>
+
+<div class="question" data-answer="c" data-explain="الطبقة الثالثة في OSI هي Network.">
+<h4>6. أي طبقة من OSI تتعامل مع التوجيه؟</h4>
+<label class="option"><input type="radio" name="fq6" value="a"> Physical</label>
+<label class="option"><input type="radio" name="fq6" value="b"> Session</label>
+<label class="option"><input type="radio" name="fq6" value="c"> Network</label>
+</div>
+
+<div class="question" data-answer="b" data-explain="الألياف الضوئية تنقل البيانات باستخدام الضوء.">
+<h4>7. أي وسيط ينقل البيانات باستخدام الضوء؟</h4>
+<label class="option"><input type="radio" name="fq7" value="a"> Coaxial</label>
+<label class="option"><input type="radio" name="fq7" value="b"> Fiber Optic</label>
+<label class="option"><input type="radio" name="fq7" value="c"> Twisted Pair</label>
+</div>
+
+<div class="question" data-answer="a" data-explain="MFA تستخدم أكثر من عامل للتحقق من هوية المستخدم.">
+<h4>8. ما فائدة MFA؟</h4>
+<label class="option"><input type="radio" name="fq8" value="a"> تعزيز المصادقة</label>
+<label class="option"><input type="radio" name="fq8" value="b"> توزيع عناوين IP</label>
+<label class="option"><input type="radio" name="fq8" value="c"> توجيه الحزم</label>
+</div>
+
+<div class="question" data-answer="c" data-explain="ping يستخدم لاختبار الوصول باستخدام رسائل ICMP عند السماح بها.">
+<h4>9. ما الأمر الشائع لاختبار الوصول إلى جهاز آخر؟</h4>
+<label class="option"><input type="radio" name="fq9" value="a"> mkdir</label>
+<label class="option"><input type="radio" name="fq9" value="b"> copy</label>
+<label class="option"><input type="radio" name="fq9" value="c"> ping</label>
+</div>
+
+<div class="question" data-answer="b" data-explain="التوثيق والتحقق من نجاح الحل جزء أساسي من إنهاء عملية استكشاف الأعطال.">
+<h4>10. ما الخطوة المهمة بعد معالجة مشكلة الشبكة؟</h4>
+<label class="option"><input type="radio" name="fq10" value="a"> تجاهل المشكلة</label>
+<label class="option"><input type="radio" name="fq10" value="b"> التحقق من الحل وتوثيق النتائج</label>
+<label class="option"><input type="radio" name="fq10" value="c"> حذف إعدادات الشبكة</label>
+</div>
+
+<button class="quiz-btn" type="button" id="finalSubmit">تصحيح الاختبار النهائي</button>
+<div class="quiz-result" id="finalResult" aria-live="polite"></div>
+</div>
+
+<div class="np-note">
+<strong>ملاحظة عن التقدم:</strong>
+الاختبارات في هذه النسخة تعمل محلياً داخل المتصفح، ولا تحفظ نتائج الطالب في حسابه أو في Supabase. يمكن إضافة حفظ التقدم وربط النتائج بحساب المستخدم في مرحلة لاحقة.
+</div>
+
+<section class="np-heading">
+<h2>ماذا بعد Network+؟</h2>
+<p>بعد بناء أساس جيد في الشبكات يمكنك الانتقال إلى مسارات الشهادات الأخرى.</p>
+</section>
+
+<div class="np-actions">
+<a class="gold-btn" href="certifications.html">← العودة إلى بوابة الشهادات</a>
+<a class="gold-btn" href="ccna.html">الانتقال إلى Cisco CCNA ←</a>
+</div>
+
+</main>
+
+<footer class="np-footer">
+عرّاب الشبكات — تعلّم • طبّق • اختبر
+</footer>
+
+<script>
+/* تصحيح اختبارات الوحدات */
+document.querySelectorAll('.quiz[data-quiz]').forEach(function(quiz){
+ const button=quiz.querySelector('.quiz-btn');
+ const result=quiz.querySelector('.quiz-result');
+
+ button.addEventListener('click',function(){
+  const questions=[...quiz.querySelectorAll('.question')];
+  let score=0;
+  let unanswered=0;
+  let review='';
+
+  questions.forEach(function(question,index){
+   const selected=question.querySelector('input:checked');
+   const correct=question.dataset.answer;
+   const explanation=question.dataset.explain;
+
+   if(!selected){
+    unanswered++;
+    review+='<div class="incorrect">السؤال '+(index+1)+': لم تتم الإجابة. '+explanation+'</div>';
+   }else if(selected.value===correct){
+    score++;
+    review+='<div class="correct">السؤال '+(index+1)+': إجابة صحيحة. '+explanation+'</div>';
+   }else{
+    review+='<div class="incorrect">السؤال '+(index+1)+': إجابة غير صحيحة. '+explanation+'</div>';
+   }
+  });
+
+  result.classList.add('show');
+
+  if(unanswered){
+   result.innerHTML='أكمل جميع الأسئلة أولاً. الأسئلة غير المجابة: '+unanswered;
+   return;
+  }
+
+  const percentage=Math.round(score/questions.length*100);
+  result.innerHTML='<strong>نتيجتك: '+score+' من '+questions.length+' ('+percentage+'%)</strong>'+
+   '<div class="np-progress"><span style="width:'+percentage+'%"></span></div>'+
+   '<div class="answer-review">'+review+'</div>';
+ });
+});
+
+/* الاختبار النهائي */
+document.getElementById('finalSubmit').addEventListener('click',function(){
+ const quiz=document.getElementById('finalQuiz');
+ const questions=[...quiz.querySelectorAll('.question')];
+ const result=document.getElementById('finalResult');
+ let score=0;
+ let unanswered=0;
+ let review='';
+
+ questions.forEach(function(question,index){
+  const selected=question.querySelector('input:checked');
+  const correct=question.dataset.answer;
+  const explanation=question.dataset.explain;
+
+  if(!selected){
+   unanswered++;
+   review+='<div class="incorrect">السؤال '+(index+1)+': لم تتم الإجابة. '+explanation+'</div>';
+  }else if(selected.value===correct){
+   score++;
+   review+='<div class="correct">السؤال '+(index+1)+': صحيح. '+explanation+'</div>';
+  }else{
+   review+='<div class="incorrect">السؤال '+(index+1)+': غير صحيح. '+explanation+'</div>';
+  }
+ });
+
+ result.classList.add('show');
+
+ if(unanswered){
+  result.innerHTML='أكمل جميع الأسئلة قبل التصحيح. المتبقي: '+unanswered;
+  return;
+ }
+
+ const percentage=score*10;
+ let message='';
+
+ if(score>=9){
+  message='ممتاز جداً! لديك فهم جيد للمفاهيم التي تناولها الاختبار.';
+ }else if(score>=7){
+  message='أداء جيد. راجع النقاط التي أخطأت فيها.';
+ }else if(score>=5){
+  message='لديك أساس أولي، وننصح بمراجعة الوحدات مرة أخرى.';
+ }else{
+  message='ابدأ بمراجعة الدروس والمختبرات ثم أعد الاختبار.';
+ }
+
+ result.innerHTML='<strong>النتيجة النهائية: '+score+' من 10 ('+percentage+'%)</strong>'+
+ '<p>'+message+'</p>'+
+ '<div class="np-progress"><span style="width:'+percentage+'%"></span></div>'+
+ '<div class="answer-review">'+review+'</div>';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="بوابة الشهادات المهنية في عرّاب الشبكات - مسارات احترافية لتطوير مهارات الشبكات والاستعداد للشهادات العالمية.">
+    <title>بوابة الشهادات المهنية | عرّاب الشبكات</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f2d675;
+            --bg: #0b0f14;
+            --surface: #121922;
+            --surface-light: #19232e;
+            --text: #f4f4f4;
+            --muted: #aab4c0;
+            --border: rgba(212, 175, 55, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* القائمة العلوية */
+        .navbar {
+            width: 100%;
+            background: rgba(11, 15, 20, 0.96);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* واجهة البوابة */
+        .hero {
+            text-align: center;
+            padding: 55px 20px 45px;
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    rgba(212,175,55,0.13),
+                    transparent 65%
+                );
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            max-height: 380px;
+            margin: 0 auto 28px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 5px 17px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--gold-light);
+            background: rgba(212,175,55,0.07);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            color: var(--gold);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 680px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* محتوى البوابة */
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+            padding: 20px 0 75px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 27px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* بطاقات الشهادات */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .cert-card {
+            background: linear-gradient(
+                145deg,
+                var(--surface-light),
+                var(--surface)
+            );
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            min-height: 265px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition:
+                transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card:not(.coming-soon):hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .cert-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212,175,55,0.12);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            font-size: 28px;
+            margin-bottom: 17px;
+        }
+
+        .cert-card h3 {
+            color: var(--gold-light);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .cert-card p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cert-button {
+            display: inline-block;
+            margin-top: auto;
+            padding: 9px 24px;
+            border-radius: 9px;
+            background: var(--gold);
+            color: #171717;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .cert-button:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* الأقسام القادمة */
+        .coming-soon {
+            opacity: 0.78;
+            cursor: not-allowed;
+            filter: grayscale(20%);
+            user-select: none;
+        }
+
+        .coming-soon::after {
+            content: "";
+            position: absolute;
+            top: -45px;
+            left: -45px;
+            width: 110px;
+            height: 110px;
+            background: rgba(212,175,55,0.06);
+            transform: rotate(45deg);
+        }
+
+        .coming-soon-badge {
+            display: inline-block;
+            margin-top: auto;
+            padding: 6px 20px;
+            border-radius: 25px;
+            background: rgba(212,175,55,0.12);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* التنبيه */
+        .info-box {
+            margin-top: 40px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            background: rgba(212,175,55,0.045);
+            border-radius: 14px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .info-box strong {
+            color: var(--gold-light);
+        }
+
+        /* التذييل */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* الجوال */
+        @media (max-width: 700px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                padding: 35px 16px;
+            }
+
+            .hero-image {
+                max-height: 240px;
+                margin-bottom: 22px;
+            }
+
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cert-card {
+                min-height: 245px;
+                padding: 23px;
+            }
+
+            .section-heading h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- القائمة العلوية -->
+    <header class="navbar">
+        <a href="index.html" class="logo">عرّاب الشبكات</a>
+
+        <nav class="nav-links">
+            <a href="index.html">الرئيسية</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- واجهة البوابة والصورة -->
+        <section class="hero">
+
+            <img
+                src="images/certifications-hero.png"
+                alt="بوابة الشهادات المهنية - عرّاب الشبكات"
+                class="hero-image"
+            >
+
+            <span class="hero-label">
+            
+
+            <p>
+                ابدأ رحلتك نحو الاحتراف في مجال الشبكات من خلال مسارات تعليمية
+                منظمة، ودروس تطبيقية، ومختبرات عملية، واختبارات تدريبية.
+            </p>
+
+        </section>
+
+        <!-- بطاقات الشهادات -->
+        <section class="container">
+
+            <div class="section-heading">
+                <h2>اختر مسارك المهني</h2>
+                <p>
+                    اختر الشهادة التي ترغب في الاستعداد لها وابدأ التعلم.
+                </p>
+            </div>
+
+            <div class="cert-grid">
+
+                <!-- Network+ متاحة الآن -->
+                <a href="network-plus.html" class="cert-card">
+
+                    <div class="cert-icon">🌐</div>
+
+                    <h3>CompTIA Network+</h3>
+
+                    <p>
+                        تعلم أساسيات الشبكات، والبنية التحتية، والتوجيه،
+                        والتحويل، والأمن، واستكشاف أخطاء الشبكات وإصلاحها.
+                    </p>
+
+                    <span class="cert-button">
+                        ابدأ التعلم ←
+                    </span>
+
+                </a>
+
+                <!-- CCNA قريباً -->
+                <div
+                    class="cert-card coming-soon"
+                    aria-label="Cisco CCNA - قريباً"
+                >
+
+                    <div class="cert-icon">🔗</div>
+
+                    <h3>Cisco CCNA</h3>
+
+                    <p>
+                        مسار متخصص في أساسيات الشبكات وتقنيات Cisco،
+                        والتوجيه والتحويل، وخدمات الشبكات والأمن.
+                    </p>
+
+                    <span class="coming-soon-badge">
+                        قريباً
+                    </span>
+
+                </div>
+
+                <!-- CCNP قريباً -->
+                <div
+                    class="cert-card coming-soon"
+                    aria-label="Cisco CCNP - قريباً"
+                >
+
+                    <div class="cert-icon">🏅</div>
+
+                    <h3>Cisco CCNP</h3>
+
+                    <p>
+                        مسار متقدم لتطوير مهارات تصميم الشبكات المؤسسية
+                        وتنفيذها وإدارتها واستكشاف أعطالها.
+                    </p>
+
+                    <span class="coming-soon-badge">
+                        قريباً
+                    </span>
+
+                </div>
+
+                <!-- Huawei HCIA قريباً -->
+                <div
+                    class="cert-card coming-soon"
+                    aria-label="Huawei HCIA - قريباً"
+                >
+
+                    <div class="cert-icon">📡</div>
+
+                    <h3>Huawei HCIA</h3>
+
+                    <p>
+                        مسار تعليمي للتعرف على تقنيات Huawei في الشبكات
+                        وبناء المهارات الأساسية في مجال Datacom.
+                    </p>
+
+                    <span class="coming-soon-badge">
+                        قريباً
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- ملاحظة البوابة -->
+            <div class="info-box">
+                <strong>ملاحظة:</strong>
+                تقدم هذه البوابة محتوى تعليمياً وتدريبياً للاستعداد
+                للشهادات المهنية، ولا تصدر الشهادات الرسمية نيابة
+                عن الجهات المانحة.
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer>
+        جميع الحقوق محفوظة ©
+        <span>عرّاب الشبكات</span>
+    </footer>
+
+</body>
+</html>
