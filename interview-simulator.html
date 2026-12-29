@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="محاكي المقابلات الوظيفية التفاعلي لطلاب الشبكات وتقنية المعلومات - عرّاب الشبكات.">
+  <title>محاكي المقابلات الوظيفية | عرّاب الشبكات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="site-theme.css">
+  <style>
+    :root{--iv-gold:#cbb77a;--iv-gold-bright:#ead69a;--iv-bg:#101114;--iv-panel:#191b22;--iv-panel-2:#20232c;--iv-line:rgba(203,183,122,.24);--iv-muted:#b9bbc3;--iv-text:#f5f2e9}
+    body{background:var(--iv-bg);color:var(--iv-text);font-family:'Tajawal',sans-serif}
+    .iv-page{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:34px 0 76px}
+    .iv-back{display:inline-flex;align-items:center;gap:8px;color:var(--iv-gold);text-decoration:none;font-weight:800;margin-bottom:20px}
+    .iv-hero{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(203,183,122,.42);border-radius:24px;padding:clamp(28px,5vw,58px);background:radial-gradient(circle at 15% 20%,rgba(203,183,122,.14),transparent 30%),linear-gradient(135deg,#101827,#101114 68%);text-align:center}
+    .iv-hero:after{content:"";position:absolute;z-index:-1;width:320px;height:320px;border:1px solid rgba(203,183,122,.13);border-radius:50%;left:-110px;bottom:-210px;box-shadow:0 0 0 35px rgba(203,183,122,.025),0 0 0 70px rgba(203,183,122,.02)}
+    .iv-kicker{display:inline-flex;padding:7px 14px;border:1px solid rgba(203,183,122,.35);border-radius:99px;color:var(--iv-gold-bright);font-size:.88rem;font-weight:800;letter-spacing:.04em}
+    .iv-hero h1{font-size:clamp(2rem,5vw,3.35rem);margin:16px 0 10px;color:#f7f4eb}
+    .iv-hero p{max-width:720px;margin:0 auto;color:#c9cbd1;line-height:2;font-size:1.05rem}
+    .iv-hero-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}
+    .iv-hero-tags span{padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);font-size:.88rem;color:#e4e1d8}
+    .iv-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 15px}
+    .iv-section-head h2{margin:0;font-size:1.45rem;color:#f4f0e5}.iv-section-head p{margin:5px 0 0;color:var(--iv-muted);font-size:.95rem}
+    .iv-setup,.iv-workspace,.iv-result{border:1px solid var(--iv-line);border-radius:20px;background:var(--iv-panel);padding:clamp(18px,3vw,28px)}
+    .iv-role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .iv-role{appearance:none;text-align:right;width:100%;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:#20222a;color:var(--iv-text);border-radius:14px;padding:16px;transition:.2s;font:inherit}
+    .iv-role:hover{transform:translateY(-2px);border-color:rgba(203,183,122,.55)}.iv-role[aria-pressed="true"]{border-color:var(--iv-gold);background:rgba(203,183,122,.1);box-shadow:inset 0 0 0 1px rgba(203,183,122,.22)}
+    .iv-role .iv-role-icon{font-size:1.5rem;color:var(--iv-gold);display:block;margin-bottom:8px}.iv-role strong{display:block;font-size:1.02rem}.iv-role small{display:block;color:var(--iv-muted);margin-top:4px}
+    .iv-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+    .iv-field label{display:block;font-weight:800;margin-bottom:8px;color:#e8e4d9}.iv-field select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.13);background:#11151e;color:#f6f2e8;font:inherit}
+    .iv-primary,.iv-secondary,.iv-ghost{border:0;border-radius:11px;padding:13px 20px;font:inherit;font-weight:900;cursor:pointer;transition:.18s}
+    .iv-primary{background:var(--iv-gold);color:#171717}.iv-primary:hover{background:var(--iv-gold-bright);transform:translateY(-1px)}.iv-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .iv-secondary{background:#30333d;color:#f2eee4;border:1px solid rgba(255,255,255,.1)}.iv-ghost{background:transparent;color:var(--iv-gold);border:1px solid var(--iv-line)}
+    .iv-start-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}.iv-hint{font-size:.88rem;color:var(--iv-muted);line-height:1.8}
+    .iv-workspace{display:none}.iv-workspace.active{display:block}.iv-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.iv-pill{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:7px 12px;background:rgba(203,183,122,.1);border:1px solid rgba(203,183,122,.22);color:var(--iv-gold-bright);font-size:.9rem;font-weight:800}
+    .iv-progress{height:7px;background:#30323a;border-radius:20px;overflow:hidden;margin:18px 0 25px}.iv-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9e854a,#ead69a);transition:width .25s}
+    .iv-question-label{color:var(--iv-gold);font-size:.9rem;font-weight:900;margin-bottom:8px}.iv-question{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.65;margin:0 0 12px}.iv-question-help{color:var(--iv-muted);line-height:1.8;margin:0 0 18px}
+    .iv-answer{width:100%;min-height:170px;resize:vertical;background:#11151e;color:#f6f2e8;border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:15px;font:inherit;line-height:1.9;outline:none}.iv-answer:focus{border-color:var(--iv-gold);box-shadow:0 0 0 3px rgba(203,183,122,.1)}
+    .iv-answer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}.iv-word-count{font-size:.86rem;color:var(--iv-muted)}.iv-nav-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .iv-feedback{display:none;margin-top:18px;padding:17px;border-radius:13px;background:#111a20;border:1px solid rgba(115,177,143,.28);line-height:1.9}.iv-feedback.show{display:block}.iv-feedback h3{margin:0 0 7px;color:#a8d5b6}.iv-feedback p{margin:0;color:#d9e5dc}
+    .iv-result{display:none}.iv-result.active{display:block}.iv-score-ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:10px auto 18px;background:conic-gradient(var(--iv-gold) 0deg,#343640 0deg);position:relative}.iv-score-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--iv-panel)}.iv-score-ring strong{position:relative;font-size:1.8rem;color:var(--iv-gold)}.iv-result h2{text-align:center;margin:0}.iv-result-intro{text-align:center;color:var(--iv-muted);line-height:1.8}.iv-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.iv-summary-card{background:#22252e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px;text-align:center}.iv-summary-card strong{display:block;font-size:1.4rem;color:var(--iv-gold)}.iv-summary-card span{font-size:.85rem;color:var(--iv-muted)}.iv-result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .iv-disclaimer{margin-top:18px;padding:13px 15px;border-right:3px solid var(--iv-gold);background:rgba(203,183,122,.07);color:#c9c6bd;line-height:1.85;font-size:.9rem;border-radius:8px}
+    .iv-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#242833;color:#fff;padding:12px 18px;border:1px solid var(--iv-line);border-radius:10px;z-index:9999;transition:.2s}.iv-toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .iv-journey{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+    .iv-step{border:1px solid var(--iv-line);background:#191b22;border-radius:13px;padding:14px;text-align:center}
+    .iv-step b{display:block;color:var(--iv-gold-bright);margin-bottom:5px}
+    .iv-step small{color:#d0d4dc;line-height:1.6}
+    .iv-learning,.iv-prep{border:1px solid var(--iv-line);border-radius:20px;background:var(--iv-panel);padding:clamp(18px,3vw,28px);margin-top:18px}
+    .iv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+    .iv-tab{border:1px solid var(--iv-line);background:#242630;color:#f5f2e9;border-radius:10px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer}
+    .iv-tab.active{background:var(--iv-gold);color:#171717}
+    .iv-learn-list{display:grid;gap:10px}
+    .iv-learn-item{background:#22252e;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:15px}
+    .iv-learn-item h3{font-size:1rem;line-height:1.7;margin:0 0 8px;color:#fff9e9}
+    .iv-learn-item p{line-height:1.9;margin:7px 0;color:#d9dce3}
+    .iv-learn-item strong{color:var(--iv-gold-bright)}
+    .iv-prep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .iv-prep-card{padding:15px;border-radius:12px;background:#22252e;border:1px solid rgba(255,255,255,.08)}
+    .iv-prep-card h3{color:var(--iv-gold-bright);font-size:1rem;margin:0 0 8px}
+    .iv-prep-card p,.iv-prep-card li{color:#d9dce3;line-height:1.85}
+    .iv-prep-card ul{padding-right:20px;margin:8px 0}
+
+    .iv-show-answer{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:9px 14px;border:1px solid #cbb77a;border-radius:9px;background:rgba(203,183,122,.10);color:#f0dca0;font:inherit;font-weight:800;cursor:pointer}
+    .iv-show-answer:hover{background:rgba(203,183,122,.18)}
+    .iv-answer-inline{display:none;margin-top:12px;padding:14px;border-radius:10px;border-right:3px solid #cbb77a;background:#171a21;color:#e9ebef;line-height:1.95;white-space:normal}
+    .iv-answer-inline.open{display:block}
+
+    @media(max-width:700px){.iv-journey{grid-template-columns:repeat(2,1fr)}.iv-prep-grid{grid-template-columns:1fr}}
+
+    @media(max-width:800px){.iv-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-page{padding-top:24px}}
+    @media(max-width:520px){.iv-controls{grid-template-columns:1fr}.iv-start-row{align-items:stretch;flex-direction:column}.iv-start-row .iv-primary{width:100%}.iv-role{padding:13px}.iv-summary-grid{grid-template-columns:1fr}.iv-answer-actions{align-items:stretch}.iv-nav-actions{width:100%}.iv-nav-actions button{flex:1}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+    /* تحسين وضوح النصوص والتباين */
+    .iv-page,
+    .iv-page p,
+    .iv-page label,
+    .iv-page small,
+    .iv-page span,
+    .iv-page button,
+    .iv-page select,
+    .iv-page textarea {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .iv-page .iv-role {
+      color: #F7F4EB !important;
+      background: #20242D !important;
+      border: 1px solid #887747 !important;
+    }
+    .iv-page .iv-role strong {
+      color: #FFF9E9 !important;
+      font-weight: 800 !important;
+    }
+    .iv-page .iv-role small {
+      color: #D7DCE5 !important;
+      font-weight: 500 !important;
+    }
+    .iv-page .iv-role .iv-role-icon {
+      color: #E8CA7E !important;
+    }
+    .iv-page .iv-role[aria-pressed="true"] {
+      background: linear-gradient(145deg, #E8C875, #C6A44F) !important;
+      border: 2px solid #F2D995 !important;
+      color: #171717 !important;
+      box-shadow: 0 8px 22px rgba(210,174,91,.18), inset 0 0 0 1px rgba(255,255,255,.2) !important;
+    }
+    .iv-page .iv-role[aria-pressed="true"] strong,
+    .iv-page .iv-role[aria-pressed="true"] small,
+    .iv-page .iv-role[aria-pressed="true"] .iv-role-icon {
+      color: #171717 !important;
+      opacity: 1 !important;
+      font-weight: 800 !important;
+    }
+    .iv-page .iv-section-head p,
+    .iv-page .iv-hint,
+    .iv-page .iv-question-help,
+    .iv-page .iv-word-count,
+    .iv-page .iv-result-intro,
+    .iv-page .iv-summary-card span {
+      color: #D0D4DC !important;
+    }
+    .iv-page .iv-field label {
+      color: #FFF4D5 !important;
+      font-weight: 800 !important;
+    }
+    .iv-page .iv-field select,
+    .iv-page .iv-answer {
+      color: #F8F7F2 !important;
+      background-color: #111923 !important;
+      border-color: #6D654F !important;
+    }
+    .iv-page .iv-field select option {
+      color: #F8F7F2 !important;
+      background: #111923 !important;
+    }
+    .iv-page .iv-primary {
+      color: #171717 !important;
+      font-weight: 900 !important;
+    }
+    .iv-page .iv-secondary {
+      color: #FFFFFF !important;
+    }
+    .iv-page .iv-ghost {
+      color: #F0D58D !important;
+    }
+    .iv-page :focus-visible {
+      outline: 3px solid #F0D58D !important;
+      outline-offset: 3px !important;
+    }
+
+
+    .iv-helper-toggle{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(203,183,122,.55);background:rgba(203,183,122,.10);color:#f0dca0;border-radius:12px;padding:10px 15px;font:inherit;font-weight:900;cursor:pointer;margin-top:14px}
+    .iv-helper-toggle:hover{background:rgba(203,183,122,.18)}
+    .iv-helper-panel{display:none;margin:14px 0 18px;padding:17px;border:1px solid rgba(203,183,122,.3);border-radius:14px;background:#151922;line-height:1.9}
+    .iv-helper-panel.open{display:block}
+    .iv-helper-panel h3{margin:0 0 8px;color:#ead69a}
+    .iv-helper-panel p{margin:7px 0;color:#e0e2e8}
+    .iv-helper-panel strong{color:#ead69a}
+  </style>
+</head>
+<body>
+  <header class="navbar home-navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="brand">
+        <span class="brand-icon home-brand-icon"><img class="network-logo-image" src="images/network-logo.svg" alt="شعار عرّاب الشبكات"></span>
+        <span class="brand-text"><span class="brand-name">عرّاب الشبكات</span><span class="brand-subtitle">NETWORKS</span></span>
+      </a>
+      <nav class="nav-links home-nav-links">
+        <a href="index.html">⌂ الرئيسية</a><a href="lessons.html">▤ الدروس</a><a href="quiz.html">▣ اختبر معلوماتك</a><a href="config.html">▧ مرجع الأوامر</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="iv-page">
+    <a class="iv-back" href="index.html">→ العودة إلى الصفحة الرئيسية</a>
+    <section class="iv-hero">
+      <span class="iv-kicker">CAREER PREPARATION · محاكاة واقعية</span>
+      <h1>محاكي المقابلات الوظيفية</h1>
+      <p>تدرّب على مقابلات وظائف الشبكات وتقنية المعلومات، اكتب إجاباتك، واكتشف ما تحتاج إلى تحسينه قبل المقابلة الحقيقية.</p>
+      <div class="iv-hero-tags"><span>أسئلة تقنية</span><span>سيناريوهات عملية</span><span>أسئلة الموارد البشرية</span><span>تقرير أداء</span></div>
+    </section>
+
+
+    <div class="iv-journey" aria-label="مراحل الاستعداد للمقابلة">
+      <div class="iv-step"><b>01 · تعلّم</b><small>أسئلة المقابلات ونقاط الإجابة</small></div>
+      <div class="iv-step"><b>02 · استعد</b><small>التقديم الشخصي والتجهيز العملي</small></div>
+      <div class="iv-step"><b>03 · تدرّب</b><small>مقابلة تجريبية حسب الوظيفة</small></div>
+      <div class="iv-step"><b>04 · راجع</b><small>مراجعة ذاتية وخطة تحسين</small></div>
+    </div>
+
+    <section class="iv-learning" id="learningPanel">
+      <div class="iv-section-head" style="margin-top:0"><div><h2>المرحلة الأولى: الأسئلة والأجوبة</h2><p>اختر المسار الوظيفي وراجع الأسئلة مع الإجابات العلمية المقترحة قبل التدريب.</p></div></div>
+      <div class="iv-tabs" id="learningRoles">
+        <button class="iv-tab active" data-learn-role="network" type="button">Network Engineer</button>
+        <button class="iv-tab" data-learn-role="noc" type="button">NOC Engineer</button>
+        <button class="iv-tab" data-learn-role="support" type="button">IT Support</button>
+        <button class="iv-tab" data-learn-role="admin" type="button">Network Admin</button>
+      </div>
+      <div class="iv-learn-list" id="learningList"></div>
+      <p class="iv-hint">ملاحظة: المعروض أسئلة ومحاور إجابة للمراجعة، وليست إجابات وحيدة إلزامية. صغ إجابتك بأسلوبك وادعمها بمثال عند الإمكان.</p>
+    </section>
+
+    <section class="iv-prep" id="preparationPanel">
+      <div class="iv-section-head" style="margin-top:0"><div><h2>المرحلة الثانية: التجهيز للمقابلة</h2><p>خطوات عملية تساعدك على تقديم نفسك والإجابة بثقة ومهنية.</p></div></div>
+      <div class="iv-prep-grid">
+        <article class="iv-prep-card"><h3>1. جهّز تقديمك الشخصي</h3><p>حضّر تعريفاً مختصراً من 45 إلى 60 ثانية: خلفيتك، مهاراتك المرتبطة بالوظيفة، مشروع أو تجربة عملية، وما الذي تبحث عنه.</p></article>
+        <article class="iv-prep-card"><h3>2. راجع أساسيات الوظيفة</h3><p>راجع المفاهيم الأساسية، المصطلحات، أدوات العمل، وطريقة تشخيص الأعطال. لا تكتفِ بحفظ التعريف؛ تدرب على شرحه بمثال.</p></article>
+        <article class="iv-prep-card"><h3>3. حضّر أمثلة من تجربتك</h3><p>استخدم طريقة STAR: الموقف، المهمة، الإجراء، النتيجة. اختر مثالاً عن مشكلة حللتها أو عملاً تعاونت فيه مع فريق.</p></article>
+        <article class="iv-prep-card"><h3>4. تعامل مع السؤال الذي لا تعرفه</h3><p>لا تخمّن بثقة زائفة. وضّح ما تعرفه، اذكر كيف ستتحقق، واشرح خطوات البحث أو التشخيص التي ستتبعها.</p></article>
+        <article class="iv-prep-card"><h3>5. جهّز يوم المقابلة</h3><ul><li>راجع موعد المقابلة ومكانها أو رابطها.</li><li>اختبر اتصال الإنترنت والصوت إذا كانت عن بُعد.</li><li>جهّز نسخة من سيرتك الذاتية.</li><li>ادخل مبكراً واختر مكاناً هادئاً.</li></ul></article>
+        <article class="iv-prep-card"><h3>6. جهّز أسئلة لصاحب العمل</h3><p>اسأل عن طبيعة المهام اليومية، بيئة الفريق، الأدوات المستخدمة، التدريب، ومعايير النجاح في أول ثلاثة أشهر.</p></article>
+      </div>
+    </section>
+
+    <div class="iv-section-head"><div><h2>جهّز مقابلتك</h2><p>اختر الوظيفة والمستوى، ثم ابدأ جلسة تدريبية مخصصة.</p></div></div>
+    <section class="iv-setup" id="setupPanel">
+      <div class="iv-role-grid" id="roleGrid">
+        <button class="iv-role" type="button" data-role="network" aria-pressed="true"><span class="iv-role-icon">⌘</span><strong>Network Engineer</strong><small>مهندس شبكات</small></button>
+        <button class="iv-role" type="button" data-role="noc" aria-pressed="false"><span class="iv-role-icon">◉</span><strong>NOC Engineer</strong><small>مراقبة الشبكات</small></button>
+        <button class="iv-role" type="button" data-role="support" aria-pressed="false"><span class="iv-role-icon">◫</span><strong>IT Support</strong><small>الدعم الفني</small></button>
+        <button class="iv-role" type="button" data-role="admin" aria-pressed="false"><span class="iv-role-icon">▤</span><strong>Network Admin</strong><small>إدارة الشبكات</small></button>
+      </div>
+      <div class="iv-controls">
+        <div class="iv-field"><label for="levelSelect">مستوى المقابلة</label><select id="levelSelect"><option value="beginner">مبتدئ — أساسيات ومفاهيم</option><option value="intermediate" selected>متوسط — معرفة وتطبيق</option><option value="advanced">متقدم — سيناريوهات وتحليل</option></select></div>
+        <div class="iv-field"><label for="typeSelect">نوع الأسئلة</label><select id="typeSelect"><option value="mixed" selected>مقابلة شاملة (تقني + عملي + HR)</option><option value="technical">تقنية فقط</option><option value="scenario">مواقف عملية وحل مشكلات</option><option value="hr">موارد بشرية HR</option></select></div>
+      </div>
+      <div class="iv-start-row"><span class="iv-hint">10 أسئلة مختارة من بنك يضم 100 سؤال · راجع إجاباتك وفق النقاط النموذجية بعد كل جلسة.</span><button class="iv-primary" id="startBtn" type="button">ابدأ المقابلة ←</button></div>
+    </section>
+
+    <section class="iv-workspace" id="interviewPanel" aria-live="polite">
+      <div class="iv-topline"><span class="iv-pill" id="rolePill">Network Engineer</span><span class="iv-pill" id="questionCounter">السؤال 1 من 10</span></div>
+      <div class="iv-progress"><span id="progressBar"></span></div>
+      <div class="iv-question-label" id="questionCategory">سؤال تقني</div>
+      <h2 class="iv-question" id="questionText">ما الفرق بين Switch وRouter؟</h2>
+      <p class="iv-question-help" id="questionHint">اشرح الفكرة بأسلوبك، واذكر مثالاً عملياً إن أمكن.</p>
+      <textarea class="iv-answer" id="answerInput" maxlength="3000" placeholder="اكتب إجابتك هنا..."></textarea>
+      <button class="iv-helper-toggle" id="questionHelpToggle" type="button" aria-expanded="false"><span aria-hidden="true">💡</span> ساعدني في الإجابة عن هذا السؤال</button>
+      <div class="iv-helper-panel" id="questionHelpPanel" aria-hidden="true">
+        <h3>الإجابة المقترحة لهذا السؤال</h3>
+        <p id="questionHelpText">ستظهر هنا إجابة مختصرة وواضحة عن السؤال الحالي.</p>
+        <p><strong>ملاحظة:</strong> يمكنك استخدام الإجابة كما هي أو صياغتها بأسلوبك.</p>
+      </div>
+      <div class="iv-answer-actions"><span class="iv-word-count" id="wordCount">0 / 3000</span><div class="iv-nav-actions"><button class="iv-secondary" id="skipBtn" type="button">تخطي السؤال</button><button class="iv-primary" id="nextBtn" type="button">حفظ والانتقال للسؤال التالي</button></div></div>
+      <div class="iv-feedback" id="feedbackBox"><h3>تم حفظ إجابتك</h3><p>ستظهر مراجعة الأداء بعد إكمال المقابلة. حاول أن تكون إجابتك واضحة ومحددة.</p></div>
+    </section>
+
+    <section class="iv-result" id="resultPanel" aria-live="polite">
+      <div class="iv-score-ring" id="scoreRing"><strong id="scoreValue">—</strong></div>
+      <h2>انتهت المقابلة التدريبية</h2>
+      <p class="iv-result-intro" id="resultIntro">أكملت جلسة التدريب. راجع إجاباتك وحدد المواضيع التي تحتاج إلى مزيد من التحضير.</p>
+      <div class="iv-summary-grid"><div class="iv-summary-card"><strong id="answeredCount">0</strong><span>إجابات مكتوبة</span></div><div class="iv-summary-card"><strong id="skippedCount">0</strong><span>أسئلة متجاوزة</span></div><div class="iv-summary-card"><strong id="totalCount">10</strong><span>إجمالي الأسئلة</span></div></div>
+      <div id="reportInsights" class="iv-summary-grid" style="grid-template-columns:1fr 1fr; margin-top:16px">
+        <div class="iv-summary-card" style="text-align:right"><strong style="font-size:1rem">نقاط القوة</strong><span id="strengthText">ستظهر هنا خلاصة إنجازك.</span></div>
+        <div class="iv-summary-card" style="text-align:right"><strong style="font-size:1rem">ما يحتاج إلى تحسين</strong><span id="improveText">ستظهر هنا المواضيع المقترحة للمراجعة.</span></div>
+      </div>
+      <div class="iv-summary-card" style="text-align:right;margin:12px 0"><strong style="font-size:1rem">خطة التحسين المقترحة</strong><span id="planText">راجع إجاباتك والنقاط النموذجية.</span></div>
+      <h3 style="margin:20px 0 8px;color:var(--iv-gold)">مراجعة إجاباتك سؤالاً بسؤال</h3>
+      <div id="reviewList"></div>
+      <div class="iv-result-actions"><button class="iv-primary" id="retryBtn" type="button">إعادة المقابلة</button><button class="iv-ghost" id="backBtn" type="button">تغيير الإعدادات</button></div>
+    </section>
+
+    <p class="iv-disclaimer">ملاحظة: يعرض المحاكي أسئلة تدريبية وإجابات علمية مقترحة للمراجعة. لا يصدر حكماً آلياً على صحة النص الحر؛ قيّم إجابتك بمقارنتها بالنقاط المطلوبة. تُحفظ إجابات الجلسة في المتصفح أثناء الاستخدام فقط، ولا تُرفع إلى Supabase في هذه النسخة.</p>
+  </main>
+  <div class="iv-toast" id="toast" role="status"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const banks = {
+        network: {
+          name: 'Network Engineer',
+          questions: [
+            ['تقني','اشرح الفرق بين Switch وRouter، ومتى نستخدم كل جهاز؟','اذكر دور كل جهاز، ونطاق عمله، ومثالاً على استخدامه.'],
+            ['تقني','ما هو VLAN؟ وما الفائدة من تقسيم الشبكة إلى شبكات افتراضية؟','تحدث عن تقسيم نطاقات البث والعزل والتنظيم.'],
+            ['تقني','ما الفرق بين Static Routing وDynamic Routing؟','قارن طريقة إضافة المسارات، والإدارة، وقابلية التوسع.'],
+            ['سيناريو عملي','مستخدم متصل بالشبكة لكنه لا يستطيع الوصول إلى الإنترنت. كيف تبدأ التشخيص؟','رتّب خطوات الفحص من الجهاز حتى البوابة والاتصال الخارجي.'],
+            ['تقني','ما وظيفة DHCP؟ وماذا يحدث إذا تعذر على الجهاز الوصول إلى خادم DHCP؟','اشرح توزيع العناوين وبعض خطوات التحقق.'],
+            ['تقني','اشرح بإيجاز كيف يعمل بروتوكول OSPF وما المقصود بالـ Area؟','اذكر فكرة تبادل معلومات المسارات وتقسيم OSPF إلى مناطق.'],
+            ['سيناريو عملي','تم إنشاء VLAN جديدة لكن الأجهزة في سويتش آخر لا تتواصل معها. ما الذي ستفحصه؟','فكر في إعدادات VLAN وTrunk والسماح بمرور VLAN.'],
+            ['تقني','ما الفرق بين Access Port وTrunk Port؟','اشرح نوع الحركة التي يمررها كل منفذ واستخدامه المعتاد.'],
+            ['سيناريو عملي','لاحظت ارتفاعاً مفاجئاً في فقدان الحزم على وصلة بين سويتشين. كيف تتعامل مع المشكلة؟','اذكر فحوصات الواجهة والأخطاء والازدحام والطبقة الفيزيائية.'],
+            ['موارد بشرية','حدثنا عن موقف واجهت فيه مشكلة تقنية وكيف تعاملت معها.','استخدم مثالاً واضحاً، واشرح دورك والخطوات والنتيجة.'],
+            ['تقني', 'ما الفرق بين IPv4 وIPv6؟', 'قارن طول العنوان وطريقة التمثيل وأسباب الانتقال إلى IPv6.'],
+            ['تقني', 'اشرح آلية عمل ARP داخل شبكة IPv4.', 'اذكر ربط عنوان IP بعنوان MAC واستخدام طلب ARP والرد عليه.'],
+            ['تقني', 'ما المقصود بـ Default Gateway؟', 'اشرح دوره عند إرسال الحزم إلى شبكة أخرى وكيفية تحديده على الجهاز.'],
+            ['تقني', 'ما الفرق بين Half-Duplex وFull-Duplex؟', 'تحدث عن اتجاه إرسال البيانات في الوقت نفسه وأثر ذلك على الأداء.'],
+            ['تقني', 'كيف يعمل NAT؟ وما الفرق بين Static NAT وPAT؟', 'اشرح ترجمة العناوين والتمييز بين الترجمة الثابتة ومشاركة عنوان باستخدام المنافذ.'],
+            ['تقني', 'ما وظيفة STP في شبكة السويتشات؟', 'اشرح منع حلقات الطبقة الثانية واختيار المسار النشط وحجب المسارات الزائدة.'],
+            ['تقني', 'ما الفرق بين OSPF وRIP؟', 'قارن نوع خوارزمية التوجيه ومقياس المسار والتقارب وقابلية التوسع.'],
+            ['تقني', 'ما المقصود بـ EtherChannel؟', 'اشرح تجميع عدة وصلات فعلية في وصلة منطقية لزيادة السعة والاعتمادية.'],
+            ['سيناريو عملي', 'جهازان في VLAN نفسها لا يستطيعان التواصل رغم سلامة العناوين. كيف تفحص المشكلة؟', 'تحقق من VLAN والمنفذ وحالة الواجهة وACL والعناوين وقناع الشبكة ثم اختبر الاتصال.'],
+            ['سيناريو عملي', 'بعد تفعيل ACL توقفت خدمة مطلوبة. كيف تحدد سبب ذلك؟', 'راجع ترتيب القواعد ومصدر ووجهة الحركة والبروتوكول والمنافذ والسجلات ثم اختبر التعديل.'],
+            ['سيناريو عملي', 'أحد المستخدمين يواجه بطئاً عند الوصول إلى خادم بعيد بينما الوصول المحلي طبيعي. كيف تحقق؟', 'افحص المسار والكمون وفقد الحزم والتوجيه والروابط الوسيطة وأداء الخادم.'],
+            ['سيناريو عملي', 'تحتاج إلى تقسيم شبكة /24 إلى أربع شبكات فرعية متساوية. كيف تبدأ؟', 'حدد عدد الشبكات المطلوبة والبتات المستعارة والقناع الجديد ونطاقات العناوين والبث.'],
+            ['تقني', 'ما الفرق بين Collision Domain وBroadcast Domain؟', 'وضح نطاق التصادم ونطاق البث وكيف تؤثر السويتشات وVLAN والراوترات.'],
+            ['موارد بشرية', 'كيف تتعامل مع اختلافك مع زميل حول تصميم شبكة؟', 'اعتمد على المتطلبات والبيانات والمخاطر، ناقش البدائل باحترام ووثق القرار.'],
+            ['موارد بشرية', 'كيف تتعلم تقنية شبكات جديدة لم تستخدمها من قبل؟', 'اشرح خطة تعلم موثوقة وتجربة مخبرية وتوثيقاً وتحققاً قبل التطبيق.']
+          ]
+        },
+        noc: {name:'NOC Engineer',questions:[
+          ['تقني','ما الفرق بين Latency وJitter وPacket Loss؟','عرّف كل مؤشر واشرح أثره على تجربة المستخدم.'],
+          ['سيناريو عملي','ظهرت تنبيهات متعددة عن انقطاع الاتصال في موقع واحد. ما أولوياتك؟','ابدأ بتحديد النطاق والأثر والتحقق من التنبيهات والتصعيد.'],
+          ['تقني','ما الفرق بين SNMP وSyslog؟','وضح نوع البيانات التي يوفرها كل منهما واستخدامه في المراقبة.'],
+          ['سيناريو عملي','رابط WAN يعمل لكن استهلاك النطاق وصل إلى 95%. كيف تحقق في السبب؟','تحدث عن الرسوم البيانية، مصادر الحركة، الاتجاه الزمني والسياسات.'],
+          ['تقني','ما المقصود بـ SLA ووقت الاستجابة MTTR؟','اشرح أهمية مؤشرات مستوى الخدمة وقياس زمن استعادة الخدمة.'],
+          ['سيناريو عملي','تكرر إنذار Interface Down/Up على جهاز شبكة. كيف تتعامل معه؟','افحص السجلات والواجهة والكابل والطاقة والأخطاء، ثم وثق النتيجة.'],
+          ['تقني','ما فائدة استخدام أدوات Ping وTraceroute؟ وما حدود كل أداة؟','اشرح اختبار الوصول وتتبع المسار واحتمال حجب بعض الرسائل.'],
+          ['سيناريو عملي','تلقيت بلاغاً من عميل بينما لوحة المراقبة لا تعرض انقطاعاً. ماذا تفعل؟','تحقق من النطاق والخدمات والمسار من منظور المستخدم ولا تعتمد على مؤشر واحد.'],
+          ['تقني','ما المعلومات التي يجب تضمينها في تذكرة Incident جيدة؟','اذكر الوقت والأثر والنطاق والأعراض والخطوات والنتيجة والتصعيد.'],
+          ['موارد بشرية','كيف تتعامل مع ضغط التنبيهات والبلاغات المتزامنة؟','رتب الأولويات حسب الأثر والخطورة واتبع إجراءات التصعيد والتوثيق.'],
+            ['تقني', 'ما الفرق بين Availability وReliability؟', 'عرّف التوافر والاعتمادية وكيفية قياسهما وتأثيرهما على الخدمة.'],
+            ['تقني', 'ما المقصود بـ Baseline في مراقبة الشبكات؟', 'اشرح خط الأداء الطبيعي واستخدامه لاكتشاف الانحرافات.'],
+            ['تقني', 'كيف تفسر ارتفاع CPU على جهاز شبكة؟', 'اذكر مراقبة الاتجاه والعمليات والسجلات والأثر وعدم افتراض أن الارتفاع وحده سبب العطل.'],
+            ['تقني', 'ما الفرق بين Incident وProblem وChange؟', 'اشرح الحادثة والمشكلة والتغيير ضمن إدارة خدمات تقنية المعلومات.'],
+            ['تقني', 'ما فائدة NetFlow أو sFlow؟', 'اشرح تحليل تدفقات الحركة وتحديد مصادر الاستخدام والأنماط.'],
+            ['سيناريو عملي', 'انخفضت نسبة التوافر لخدمة مهمة خلال أسبوع. ما البيانات التي تراجعها؟', 'راجع سجل الحوادث ومدد الانقطاع والأسباب المتكررة وSLA وخطة المعالجة.'],
+            ['سيناريو عملي', 'تظهر مراقبة الجهاز أنه متاح لكن المستخدمين لا يستطيعون الوصول إلى التطبيق. ماذا تفعل؟', 'افحص الخدمة والمنافذ وDNS والمسار من نقاط مختلفة ولا تكتفِ بـ Ping.'],
+            ['سيناريو عملي', 'وصلة احتياطية لم تتحول تلقائياً بعد تعطل الوصلة الأساسية. كيف تحقق؟', 'افحص آلية التبديل والمسارات والأولوية والمراقبة والسجلات واختبر خطة الاستعادة.'],
+            ['سيناريو عملي', 'تلقيت إنذاراً قد يكون كاذباً بسبب عتبة مراقبة غير مناسبة. كيف تتصرف؟', 'تحقق من القياسات والأثر، راجع العتبة مع الفريق ووثق التغيير دون تعطيل التنبيه عشوائياً.'],
+            ['سيناريو عملي', 'هناك انقطاع واسع وتحتاج إلى إرسال تحديث للإدارة كل 15 دقيقة. ماذا يتضمن؟', 'اذكر الأثر والنطاق والحالة والإجراءات والمالك والخطوة التالية ووقت التحديث القادم.'],
+            ['تقني', 'ما الفرق بين RTO وRPO؟', 'اشرح هدف زمن الاستعادة وهدف نقطة الاستعادة وعلاقتهما باستمرارية الأعمال.'],
+            ['تقني', 'لماذا نستخدم NTP في أجهزة الشبكة؟', 'اشرح مزامنة الوقت وأهميتها للسجلات والتحقيقات وربط الأحداث.'],
+            ['تقني', 'ما المقصود بـ Threshold وAlert Correlation؟', 'اشرح عتبة التنبيه وربط التنبيهات لتقليل الضوضاء وتحديد السبب المحتمل.'],
+            ['موارد بشرية', 'كيف تتعامل مع تصعيد عميل غاضب أثناء انقطاع الخدمة؟', 'استمع ووضح الأثر وقدّم تحديثات واقعية واتبع التصعيد دون وعود غير مؤكدة.'],
+            ['موارد بشرية', 'كيف تضمن تسليم المناوبة للفريق التالي؟', 'وثق الحوادث المفتوحة والأثر والإجراءات والجهات المتابعة والمواعيد المهمة.']
+        ]},
+        support: {name:'IT Support',questions:[
+          ['تقني','ما الفرق بين عنوان IP وعنوان MAC؟','اشرح وظيفة كل عنوان والطبقة المرتبطة به.'],
+          ['سيناريو عملي','جهاز مستخدم لا يحصل على عنوان IP تلقائياً. كيف تشخص المشكلة؟','افحص الاتصال وإعدادات المحول وDHCP ونطاق العناوين.'],
+          ['تقني','ما الفرق بين DNS وDHCP؟','وضح دور تحويل الأسماء ودور توزيع إعدادات الشبكة.'],
+          ['سيناريو عملي','المستخدم يستطيع فتح المواقع باستخدام IP لكنه لا يستطيع فتحها بالاسم. ما الاحتمال الأقرب؟','فكر في DNS وخطوات التحقق من إعداداته واستجابته.'],
+          ['تقني','ما الخطوات الأساسية لتأمين حساب مستخدم؟','اذكر كلمات المرور القوية وMFA وأقل صلاحية وممارسات التحقق.'],
+          ['سيناريو عملي','جهاز بطيء ويشتكي صاحبه من انقطاع متكرر للشبكة. كيف تجمع المعلومات؟','اسأل عن وقت المشكلة ونطاقها وافحص الجهاز والاتصال والسجلات.'],
+          ['تقني','ما الفرق بين TCP وUDP؟','قارن إنشاء الاتصال والموثوقية وطبيعة الاستخدام.'],
+          ['سيناريو عملي','طلب مستخدم صلاحيات مسؤول لتثبيت برنامج. كيف تتعامل مع الطلب؟','تحقق من الحاجة والسياسة والموافقة ومبدأ أقل صلاحية.'],
+          ['تقني','ما المعلومات التي تجمعها قبل تصعيد تذكرة إلى فريق الشبكات؟','اذكر الجهاز والموقع والوقت والعنوان والأعراض والاختبارات المنفذة.'],
+          ['موارد بشرية','كيف تشرح مشكلة تقنية معقدة لمستخدم غير متخصص؟','استخدم لغة بسيطة وتحقق من فهم المستخدم ووضح الخطوات التالية.'],
+            ['تقني', 'ما وظيفة الأمر ipconfig /all في Windows؟', 'اشرح عرض تفاصيل إعدادات الشبكة مثل العنوان والقناع والبوابة وDNS وDHCP.'],
+            ['تقني', 'متى تستخدم ping وnslookup وtracert؟', 'ميز بين اختبار الوصول وفحص DNS وتتبع المسار.'],
+            ['تقني', 'ما الفرق بين حساب المستخدم المحلي وحساب النطاق Domain؟', 'اشرح مكان إدارة الحساب والسياسات والمصادقة المركزية.'],
+            ['تقني', 'ما المقصود بالمصادقة متعددة العوامل MFA؟', 'اشرح إضافة عامل تحقق آخر وتقليل مخاطر سرقة كلمة المرور.'],
+            ['تقني', 'ما أهمية تحديثات نظام التشغيل والتعريفات؟', 'تحدث عن إصلاح الثغرات والتوافق والاستقرار وخطة الاختبار.'],
+            ['سيناريو عملي', 'طابعة الشبكة لا تظهر لمستخدم واحد بينما بقية الموظفين يطبعون. كيف تشخصها؟', 'افحص الجهاز والطابور والتعريف والاتصال والصلاحيات وإعدادات الطابعة.'],
+            ['سيناريو عملي', 'المستخدم لا يستطيع تسجيل الدخول بعد تغيير كلمة المرور. ما خطواتك؟', 'تحقق من الهوية وحالة الحساب واتصال النطاق وتزامن كلمة المرور ورسائل الخطأ وفق السياسة.'],
+            ['سيناريو عملي', 'جهاز يحصل على عنوان 169.254.x.x. ماذا قد يعني ذلك؟', 'اشرح عنوان APIPA واحتمال تعذر الحصول على DHCP وافحص الوصلة والخادم والنطاق.'],
+            ['سيناريو عملي', 'المستخدم يشتكي من رسائل تصيد محتملة. كيف تتعامل؟', 'لا تفتح الروابط، احتفظ بالأدلة، أبلغ الأمن واتبع إجراءات العزل والتوعية.'],
+            ['سيناريو عملي', 'بعد تثبيت تحديث توقف تطبيق العمل عن التشغيل. ما الإجراء المناسب؟', 'اجمع تفاصيل الخطأ وراجع التوافق والسجلات واتبع إجراء الرجوع أو التصعيد المعتمد.'],
+            ['تقني', 'ما الفرق بين HTTP وHTTPS؟', 'اشرح التشفير عبر TLS والتحقق من هوية الخادم وأهمية حماية البيانات.'],
+            ['تقني', 'ما المقصود بـ Least Privilege؟', 'اشرح منح أقل صلاحيات لازمة للعمل ومراجعتها دورياً.'],
+            ['تقني', 'ما الفرق بين النسخ الاحتياطي الكامل والتزايدي؟', 'قارن نطاق النسخ ومتطلبات التخزين ووقت الاستعادة.'],
+            ['موارد بشرية', 'كيف ترتب عدة طلبات دعم وصلت في الوقت نفسه؟', 'وازن الأثر والأولوية وعدد المتأثرين واتفاقيات الخدمة وتواصل مع المستخدمين.'],
+            ['موارد بشرية', 'ماذا تفعل إذا لم تعرف حل مشكلة واجهتك؟', 'وضح جمع المعلومات والبحث في المصادر المعتمدة وطلب المساعدة والتوثيق.']
+        ]},
+        admin: {name:'Network Administrator',questions:[
+          ['تقني','ما المهام اليومية الأساسية لمسؤول الشبكات؟','تحدث عن المراقبة والتغييرات والنسخ الاحتياطي والتوثيق والأمان.'],
+          ['تقني','كيف تخطط لتغيير إعدادات على سويتش إنتاجي؟','اذكر الموافقة والنسخ الاحتياطي وخطة التراجع ونافذة التغيير والاختبار.'],
+          ['سيناريو عملي','بعد تغيير إعدادات VLAN فقد قسم كامل الاتصال. ماذا تفعل؟','اتبع خطة التراجع، تحقق من الأثر، ثم وثق السبب والإجراء.'],
+          ['تقني','لماذا نستخدم ACL؟ وما الفرق بين Standard وExtended ACL في Cisco؟','اشرح التحكم في المرور ومعايير المطابقة العامة.'],
+          ['تقني','ما أهمية النسخ الاحتياطي لإعدادات أجهزة الشبكة؟','تحدث عن الاستعادة والتحكم بالإصدارات واختبار النسخ.'],
+          ['سيناريو عملي','تحتاج إلى تحديث Firmware لجهاز شبكة مهم. ما خطة التنفيذ الآمن؟','اذكر التوافق والنسخ الاحتياطي والنافذة وخطة الرجوع والتحقق.'],
+          ['تقني','ما الفرق بين STP وRSTP؟ ولماذا نحتاج بروتوكول Spanning Tree؟','اشرح منع حلقات الطبقة الثانية وسرعة التقارب بصورة عامة.'],
+          ['سيناريو عملي','اكتشفت منفذاً غير مستخدم ومتصلاً بمقبس في منطقة عامة. كيف تتصرف؟','اتبع سياسة الأمن، تحقق من الحاجة، عطّل أو قيّد المنفذ وفق الإجراءات ووثق ذلك.'],
+          ['تقني','ما العناصر التي يجب توثيقها في مخطط الشبكة؟','اذكر الأجهزة والروابط والعناوين وVLAN والمسارات والتسمية والتحديث.'],
+          ['موارد بشرية','كيف توازن بين سرعة تنفيذ طلب المستخدم والمحافظة على استقرار الشبكة؟','اشرح تقييم المخاطر وإدارة التغيير والتواصل والتصعيد.'],
+            ['تقني', 'ما الفرق بين AAA Authentication وAuthorization وAccounting؟', 'اشرح إثبات الهوية وتحديد الصلاحيات وتسجيل الأنشطة.'],
+            ['تقني', 'كيف تعمل DHCP Relay؟', 'اشرح تمرير طلبات DHCP بين الشبكات عندما يكون الخادم في شبكة مختلفة.'],
+            ['تقني', 'ما الفرق بين HSRP وVRRP؟', 'اشرح بروتوكولات البوابة الافتراضية الاحتياطية والهدف من التوافر العالي.'],
+            ['تقني', 'ما المقصود بـ Port Security؟', 'اشرح تقييد عناوين MAC على المنفذ وآليات التعامل مع المخالفات.'],
+            ['تقني', 'ما الفرق بين Syslog وSNMP في إدارة الأجهزة؟', 'قارن سجلات الأحداث مع المراقبة والاستعلامات والتنبيهات.'],
+            ['سيناريو عملي', 'تريد تطبيق تحديث على عشرات السويتشات. كيف تقلل المخاطر؟', 'اختبر على عينة، خذ نسخاً احتياطية، نفذ على دفعات، راقب وجهز خطة تراجع.'],
+            ['سيناريو عملي', 'تلاحظ وجود عناوين IP مكررة في شبكة المستخدمين. كيف تعالجها؟', 'حدد الأجهزة المتعارضة ومصدر التخصيص وراجع DHCP والعناوين الثابتة ثم صحح التوثيق.'],
+            ['سيناريو عملي', 'فشل جهاز أساسي في زوج High Availability. ما الذي تتحقق منه بعد التحويل؟', 'تحقق من الخدمة والمسارات والجلسات والسجلات وحالة الجهاز الاحتياطي وآلية العودة.'],
+            ['سيناريو عملي', 'طلب فريق تطبيق فتح منفذ على الجدار الناري. كيف تراجع الطلب؟', 'تحقق من المصدر والوجهة والمنفذ والبروتوكول والمدة والمبرر والموافقة ومبدأ أقل صلاحية.'],
+            ['سيناريو عملي', 'اكتشفت اختلافاً بين مخطط الشبكة والواقع. كيف تصحح ذلك؟', 'تحقق ميدانياً، حدث المخطط والعناوين والروابط، راجع التغيير وشارك النسخة المعتمدة.'],
+            ['تقني', 'ما فائدة DHCP Snooping وDynamic ARP Inspection؟', 'اشرح الحماية من خوادم DHCP غير المصرح بها وهجمات ARP المزيفة.'],
+            ['تقني', 'ما الفرق بين QoS Classification وMarking وQueuing؟', 'اشرح تصنيف الحركة ووضع العلامات وجدولة الطوابير وإدارة الازدحام.'],
+            ['تقني', 'كيف تؤمن الوصول الإداري إلى أجهزة الشبكة؟', 'اذكر SSH وAAA وMFA عند توفره وشبكة إدارة معزولة وصلاحيات محدودة وسجلات.'],
+            ['موارد بشرية', 'كيف توثق تغييراً طارئاً تم تنفيذه خارج نافذة التغيير؟', 'اشرح سبب الطوارئ والموافقة والتأثير والخطوات والاختبارات والمراجعة اللاحقة.'],
+            ['موارد بشرية', 'كيف تتعامل مع طلب من الإدارة يتعارض مع سياسة أمن الشبكة؟', 'وضح المخاطر والسياسة والبدائل الآمنة وصعّد عبر القنوات الرسمية.']
+        ]}
+      };
+      const $ = id => document.getElementById(id);
+      let selectedRole='network', session=[], index=0, answers=[], skipped=[];
+      const roleGrid=$('roleGrid'), setup=$('setupPanel'), panel=$('interviewPanel'), result=$('resultPanel');
+
+      let learningRole = 'network';
+
+      const shortAnswers = {
+        network: [
+          'الـ Switch يربط الأجهزة داخل الشبكة المحلية، أما الـ Router فيربط شبكات مختلفة، مثل ربط شبكة المنزل بالإنترنت.',
+          'الـ VLAN تقسّم السويتش إلى شبكات افتراضية منفصلة. فائدتها تنظيم الأجهزة وتقليل البث وزيادة العزل والأمان.',
+          'Static Routing نضيف مساراته يدوياً، أما Dynamic Routing فيتعلم المسارات تلقائياً من بروتوكولات مثل OSPF.',
+          'أفحص أولاً اتصال الجهاز وعنوان IP، ثم البوابة الافتراضية وDNS. بعد ذلك أختبر الوصول للبوابة والإنترنت لتحديد مكان العطل.',
+          'DHCP يوزع عناوين IP وإعدادات الشبكة تلقائياً. إذا تعطل، قد لا يحصل الجهاز على عنوان صحيح؛ أفحص الخادم والنطاق والاتصال.',
+          'OSPF بروتوكول توجيه يتبادل معلومات الشبكات بين الراوترات ويختار أفضل مسار. والـ Area تقسّم الشبكة لتسهيل إدارتها.',
+          'أتأكد أن الـ VLAN موجودة على السويتشين، وأن المنفذ بينهما Trunk ويسمح بمرور رقم الـ VLAN المطلوبة.',
+          'Access Port يحمل عادة VLAN واحدة لجهاز مستخدم. Trunk Port ينقل عدة VLANs بين السويتشات أو إلى أجهزة الشبكة.',
+          'أفحص الكابل والمنافذ، ثم أخطاء الواجهة وسرعتها واستهلاك الرابط. أراجع السجلات وأحدد هل السبب مادي أم ازدحام.',
+          'أشرح المشكلة باختصار، وأذكر دوري والخطوات التي اتبعتها والنتيجة. أختار مثالاً حقيقياً من الدراسة أو العمل.',
+          'IPv4 عنوانه 32 بت، أما IPv6 فعنوانه 128 بت ويوفر عدداً أكبر بكثير من العناوين.',
+          'ARP يبحث عن عنوان MAC المقابل لعنوان IP داخل الشبكة المحلية، ويرسل طلباً ثم يستقبل الرد ويحفظ النتيجة مؤقتاً.',
+          'Default Gateway هو عنوان الراوتر الذي يرسل إليه الجهاز البيانات عندما تكون الوجهة خارج شبكته المحلية.',
+          'Half-Duplex يسمح بالإرسال في اتجاه واحد في اللحظة نفسها، أما Full-Duplex فيسمح بالإرسال والاستقبال معاً.',
+          'NAT يترجم عناوين IP. Static NAT يربط عنواناً داخلياً بعنوان خارجي ثابت، وPAT يسمح لأجهزة كثيرة بمشاركة عنوان خارجي باستخدام أرقام المنافذ.',
+          'STP يمنع حلقات الشبكة بين السويتشات. يوقف بعض المسارات الزائدة ويترك مساراً نشطاً لتجنب دوران البيانات.',
+          'OSPF يختار المسار اعتماداً على تكلفة الرابط، أما RIP فيعتمد على عدد القفزات. OSPF أنسب عادة للشبكات الأكبر.',
+          'EtherChannel يجمع عدة وصلات فعلية بين جهازين لتعمل كوصلة منطقية واحدة، مما يزيد السعة ويوفر بديلاً عند تعطل وصلة.',
+          'أتحقق من أن الجهازين في VLAN نفسها، وأن المنافذ تعمل والعناوين والقناع صحيحان. ثم أفحص ACL وأجرب الاتصال.',
+          'أراجع قواعد ACL وترتيبها وعناوين المصدر والوجهة والبروتوكول والمنفذ. أحدد القاعدة التي تمنع الخدمة ثم أعدلها بموافقة.',
+          'أقارن الاتصال المحلي بالمسار البعيد، وأستخدم ping وtraceroute لفحص التأخير وفقد الحزم، ثم أراجع الروابط والخادم.',
+          'أحتاج إلى 2 بت إضافيين لأن 2² يساوي 4 شبكات. يصبح القناع /26، وفي كل شبكة 64 عنواناً منها 62 قابلة للاستخدام.',
+          'Collision Domain هو نطاق احتمال تصادم البيانات، أما Broadcast Domain فهو نطاق وصول رسائل البث. الـ VLAN تفصل نطاقات البث.',
+          'أقارن الحلول بالمتطلبات والأمان والتكلفة والأداء، وأناقش رأيي باحترام وأتفق مع الفريق على قرار موثق.',
+          'أبدأ بفهم أساسيات التقنية، ثم أقرأ دليلاً موثوقاً وأجربها في مختبر، وبعدها أوثق ما تعلمته وأختبره.'
+        ],
+        noc: [
+          'Latency هو تأخير وصول البيانات، وJitter هو اختلاف هذا التأخير، وPacket Loss هو فقدان بعض الحزم. الثلاثة تؤثر في جودة الاتصال.',
+          'أحدد المواقع والخدمات المتأثرة، وأتأكد من صحة التنبيهات، ثم أراجع آخر التغييرات وأفتح بلاغاً وأصعّد حسب الإجراء.',
+          'SNMP يستخدم لمراقبة الأجهزة وقراءة مؤشرات مثل حالة المنفذ، أما Syslog فيجمع رسائل وسجلات الأحداث.',
+          'أحدد وقت بداية الارتفاع، وأراجع الرسوم ومصادر استهلاك النطاق، ثم أحدد نوع الحركة والجهاز المسبب وأتبع سياسة المعالجة.',
+          'SLA اتفاق يحدد مستوى الخدمة المطلوب. MTTR متوسط الوقت اللازم لإصلاح العطل أو استعادة الخدمة.',
+          'أراجع سجلات الجهاز وحالة المنفذ، وأفحص الكابل والطاقة والأخطاء. ثم أحدد السبب وأوثق مرات الانقطاع.',
+          'Ping يختبر إمكانية الوصول وزمن الرد، وTraceroute يوضح مسار الحزم. قد لا تظهر بعض القفزات إذا حجبت الأجهزة رسائل الاختبار.',
+          'أجمع تفاصيل المشكلة من المستخدم وأختبر الخدمة من موقعه، وأفحص DNS والمسار والتطبيق؛ فقد لا تلتقط المراقبة كل الأعطال.',
+          'أكتب وقت المشكلة، والخدمة المتأثرة، والأعراض، وعدد المستخدمين، والفحوصات التي أجريتها، والنتيجة والإجراء التالي.',
+          'أرتب البلاغات حسب أثرها وعدد المتأثرين وأهميتها، وأتابع الحالات الحرجة أولاً مع توثيق وتصعيد واضح.',
+          'Availability تعني أن الخدمة متاحة للاستخدام، أما Reliability فتعني قدرتها على العمل دون أعطال خلال فترة معينة.',
+          'Baseline هو مستوى الأداء الطبيعي للشبكة. نقارنه بالقراءات الحالية لاكتشاف أي ارتفاع أو انخفاض غير معتاد.',
+          'أراجع هل الارتفاع مستمر أم مؤقت، وأفحص العمليات والسجلات وأثره على الخدمة قبل تحديد السبب.',
+          'Incident هو انقطاع أو تراجع في الخدمة، Problem هو السبب الجذري لحادث أو أكثر، وChange هو تعديل مخطط على النظام.',
+          'NetFlow وsFlow يوفران معلومات عن حركة البيانات، ويساعدان في معرفة مصادر الاستخدام والوجهات وحجم المرور.',
+          'أراجع أوقات الانقطاع ومدته والخدمات المتأثرة والحوادث المتكررة، ثم أقارن النتائج بهدف SLA وأحدد إجراءات التحسين.',
+          'أفحص التطبيق والمنفذ وDNS والمسار من جهاز المستخدم. نجاح Ping للجهاز لا يعني أن التطبيق نفسه يعمل.',
+          'أراجع إعدادات التحويل التلقائي والمسارات والأولوية ومراقبة الرابط، ثم أفحص السجلات وأختبر التحويل وفق الخطة.',
+          'أقارن التنبيه بالقياسات الفعلية وأتحقق من أثره. إذا كانت العتبة غير مناسبة، أطلب تعديلها وأوثق السبب.',
+          'أذكر الخدمة المتأثرة وحجم الأثر وما تم عمله والحالة الحالية والخطوة القادمة وموعد التحديث التالي.',
+          'RTO هو الوقت المستهدف لاستعادة الخدمة، وRPO هو مقدار البيانات التي يمكن قبول فقدانها زمنياً.',
+          'NTP يزامن الوقت بين الأجهزة، وهذا يجعل سجلات الأحداث دقيقة ويسهل ربطها عند تحليل الأعطال.',
+          'Threshold قيمة إذا تجاوزتها قراءة يظهر تنبيه. Alert Correlation يربط التنبيهات المرتبطة لتقليل التكرار وفهم السبب.',
+          'أستمع للعميل وأوضح ما نعرفه وما نعمل عليه، وأعطيه تحديثات منتظمة دون وعد بوقت غير مؤكد.',
+          'أوثق حالة كل بلاغ، والخطوات التي تمت، والنتائج، والجهة المسؤولة، وما يحتاج متابعة في المناوبة التالية.'
+        ],
+        support: [
+          'IP يحدد عنوان الجهاز على الشبكة للتواصل، أما MAC فهو عنوان واجهة الشبكة ويستخدم للتواصل داخل الشبكة المحلية.',
+          'أفحص الكابل أو Wi-Fi وإعدادات المحول، ثم أجرب تجديد العنوان وأتحقق من خادم DHCP ونطاق العناوين.',
+          'DNS يحول اسم الموقع إلى عنوان IP، أما DHCP فيوزع عناوين IP وإعدادات الشبكة على الأجهزة تلقائياً.',
+          'الاحتمال الأقرب مشكلة DNS؛ أفحص إعدادات خادم DNS وأجرب nslookup ثم أتحقق من الوصول إلى الخادم.',
+          'أستخدم كلمة مرور قوية وفريدة، وأفعّل MFA، وأمنح المستخدم الصلاحيات التي يحتاجها فقط.',
+          'أسأل متى بدأت المشكلة وهل تؤثر على غيره، ثم أفحص الجهاز والاتصال والعناوين والسجلات وأوثق النتائج.',
+          'TCP ينشئ اتصالاً ويتأكد من وصول البيانات وترتيبها، أما UDP فأخف ولا يضمن التسليم، ويستخدم عندما تكون السرعة مهمة.',
+          'أتحقق من حاجة المستخدم والبرنامج وموافقة المسؤول، وأتبع سياسة الشركة ولا أمنح صلاحية مسؤول دون مبرر.',
+          'أجمع اسم المستخدم والجهاز والموقع ووقت المشكلة ورسالة الخطأ وعنوان IP ونتائج الاختبارات قبل التصعيد.',
+          'أشرح المشكلة بكلمات يومية وأعطي المستخدم خطوات قصيرة، ثم أتأكد أنه فهم ما يجب فعله.',
+          'يعرض ipconfig /all تفاصيل الشبكة مثل IP والقناع والبوابة وDNS وعنوان MAC ومعلومات DHCP.',
+          'Ping لاختبار الوصول، وnslookup لفحص DNS، وtracert لمعرفة المسار الذي تسلكه البيانات.',
+          'الحساب المحلي يُدار على جهاز واحد، أما حساب Domain فيُدار مركزياً عبر نطاق المؤسسة ويمكن تطبيق سياسات عليه.',
+          'MFA تعني استخدام أكثر من طريقة للتحقق من هوية المستخدم، مثل كلمة المرور ورمز على الهاتف.',
+          'التحديثات تصلح ثغرات ومشكلات وتحسن التوافق والاستقرار؛ لذلك نثبتها وفق خطة واختبار مناسبين.',
+          'أفحص هل الطابعة متصلة وهل المشكلة في جهاز المستخدم أو التعريف أو قائمة الانتظار أو الصلاحيات.',
+          'أقرأ رسالة الخطأ وأتحقق من اسم المستخدم وحالة الحساب واتصال الجهاز بالنطاق، ثم أتبع إجراء إعادة تعيين كلمة المرور المعتمد.',
+          'هذا غالباً عنوان APIPA ويعني أن الجهاز لم يحصل على عنوان من DHCP. أفحص الاتصال والخادم ونطاق العناوين.',
+          'لا أفتح الرابط أو المرفق، وأبلغ فريق الأمن وأتبع تعليماتهم، مع الاحتفاظ بالرسالة كدليل.',
+          'أجمع رسالة الخطأ ووقت حدوثها، وأراجع التوافق والسجلات، ثم أتبع إجراء الرجوع للتحديث أو أصعّد للفريق المختص.',
+          'HTTP ينقل بيانات الويب دون تشفير بحد ذاته، أما HTTPS فيستخدم TLS لتشفير الاتصال والتحقق من هوية الخادم.',
+          'Least Privilege يعني إعطاء المستخدم أقل صلاحيات يحتاجها لإنجاز عمله فقط.',
+          'النسخ الكامل ينسخ كل البيانات المحددة، أما التزايدي فينسخ التغييرات منذ آخر نسخة احتياطية.',
+          'أبدأ بالطلبات الأعلى أثراً والأكثر إلحاحاً، وأراعي عدد المتأثرين واتفاقية الخدمة وأبلغ المستخدمين بوقت المتابعة.',
+          'أجمع معلومات المشكلة وأراجع دليل الدعم ومصادر الشركة، ثم أطلب مساعدة الفريق عند الحاجة وأوثق الحل.'
+        ],
+        admin: [
+          'يراقب الشبكة، ويتابع الأعطال، ويدير الأجهزة والعناوين والصلاحيات، ويحدث الإعدادات ويحافظ على النسخ الاحتياطية والتوثيق.',
+          'أراجع الطلب وأخذ نسخة من الإعدادات، وأحدد وقت التنفيذ وخطة التراجع، ثم أطبق التغيير وأختبره وأوثقه.',
+          'أوقف أثر التغيير أو أرجع للإعداد السابق حسب الخطة، ثم أتحقق من عودة الاتصال وأوثق السبب.',
+          'ACL تتحكم في مرور البيانات وفق قواعد. Standard ACL تعتمد غالباً على عنوان المصدر، وExtended تفحص المصدر والوجهة والبروتوكول والمنافذ.',
+          'النسخ الاحتياطي يسمح باستعادة إعدادات الجهاز عند حدوث خطأ أو تلف، ويقلل وقت التوقف.',
+          'أتحقق من توافق التحديث، وأحفظ الإعدادات، وأحدد نافذة صيانة وخطة رجوع، ثم أحدث الجهاز وأختبره.',
+          'كلاهما يمنع حلقات الطبقة الثانية. RSTP أسرع عادة في الانتقال إلى المسار البديل من STP التقليدي.',
+          'أتحقق من سياسة المنفذ والحاجة إليه، ثم أعطله أو أؤمنه وفق الإجراء المعتمد وأوثق ما فعلت.',
+          'أوثق الأجهزة وأسماءها ومواقعها والروابط بينها وعناوين IP وVLAN والمسارات ومعلومات الاتصال المهمة.',
+          'أقيّم أثر الطلب ومخاطره، وأوضح الوقت اللازم، ولا أنفذ تغييراً قد يسبب انقطاعاً دون موافقة وخطة مناسبة.',
+          'Authentication يثبت هوية المستخدم، Authorization يحدد ما يسمح له بفعله، وAccounting يسجل نشاطه.',
+          'DHCP Relay ينقل طلبات DHCP من شبكة المستخدم إلى خادم موجود في شبكة أخرى، بدلاً من الحاجة إلى خادم بكل شبكة.',
+          'HSRP وVRRP يوفران بوابة افتراضية احتياطية؛ فإذا تعطل الجهاز الأساسي يستطيع جهاز آخر تولي دور البوابة.',
+          'Port Security يقيّد عناوين MAC المسموح بها على منفذ السويتش، ويمكنه اتخاذ إجراء عند ظهور جهاز غير مصرح به.',
+          'Syslog يجمع رسائل وسجلات الأحداث، أما SNMP فيستخدم لمراقبة حالة الأجهزة وقراءة مؤشرات أدائها.',
+          'أختبر التحديث على جهاز أو مجموعة صغيرة، وأحفظ الإعدادات، ثم أنفذ على دفعات وأراقب وأجهز خطة رجوع.',
+          'أحدد الجهازين اللذين يستخدمان العنوان نفسه، وأراجع DHCP والعناوين الثابتة، ثم أعطي كل جهاز عنواناً صحيحاً.',
+          'أتأكد أن الخدمات والمسارات تعمل بعد التحويل، وأراجع السجلات وحالة الجهاز الاحتياطي وخطة العودة للوضع الطبيعي.',
+          'أراجع سبب الطلب وعنوان المصدر والوجهة والمنفذ والبروتوكول والمدة والموافقة، وأفتح أقل صلاحية مطلوبة.',
+          'أتحقق من الوضع الفعلي للأجهزة والروابط، ثم أحدث المخطط والعناوين وأراجع التغييرات وأشارك النسخة الصحيحة.',
+          'DHCP Snooping يمنع خوادم DHCP غير المصرح بها، وDAI يتحقق من رسائل ARP ويحد من انتحال العناوين.',
+          'Classification يحدد نوع حركة البيانات، وMarking يضع لها علامة أولوية، وQueuing ينظم إرسالها وقت الازدحام.',
+          'أستخدم SSH بدلاً من Telnet، وأفعّل AAA، وأحدد صلاحيات محدودة، وأخصص شبكة إدارة وأراجع سجلات الدخول.',
+          'أوثق سبب الطوارئ والموافقة والتغيير ووقت التنفيذ والاختبارات والنتيجة، ثم أطلب مراجعة لاحقة حسب السياسة.',
+          'أشرح التعارض والمخاطر وأقترح بديلاً آمناً يحقق الهدف، ثم أصعّد الموضوع عبر القنوات الرسمية إذا لزم.'
+        ]
+      };
+      function scientificAnswer(role, q, i) {
+        return shortAnswers[role]?.[i] || 'راجع أساسيات الموضوع، وحدد المشكلة أو المطلوب، ثم اشرح الحل بخطوات واضحة.';
+      }
+
+      function renderLearning(){
+        const list = $('learningList');
+        if(!list || !banks[learningRole]) return;
+        list.innerHTML = '';
+        banks[learningRole].questions.forEach((q,i)=>{
+          const article = document.createElement('article');
+          article.className = 'iv-learn-item';
+          const heading = document.createElement('h3');
+          heading.textContent = `${i+1}. ${q[1]}`;
+          const category = document.createElement('strong');
+          category.textContent = q[0];
+          const showButton = document.createElement('button');
+          showButton.type = 'button';
+          showButton.className = 'iv-show-answer';
+          showButton.textContent = 'إظهار الإجابة';
+          showButton.setAttribute('aria-expanded', 'false');
+          const answerBox = document.createElement('div');
+          answerBox.className = 'iv-answer-inline';
+          answerBox.style.display = 'none';
+          const answerTitle = document.createElement('strong');
+          answerTitle.textContent = 'الإجابة المختصرة';
+          answerTitle.style.cssText = 'display:block;color:#ead69a;margin-bottom:8px';
+          const answerText = document.createElement('p');
+          answerText.style.cssText = 'margin:0;line-height:1.95;white-space:pre-wrap';
+          answerText.textContent = scientificAnswer(learningRole, q, i);
+          answerBox.append(answerTitle, answerText);
+          showButton.addEventListener('click', () => {
+            const isOpen = answerBox.style.display !== 'block';
+            answerBox.style.display = isOpen ? 'block' : 'none';
+            showButton.textContent = isOpen ? 'إخفاء الإجابة' : 'إظهار الإجابة';
+            showButton.setAttribute('aria-expanded', String(isOpen));
+          });
+          article.append(heading,category,showButton,answerBox);
+          list.appendChild(article);
+        });
+      }
+      $('learningRoles').addEventListener('click', e=>{
+        const button = e.target.closest('[data-learn-role]');
+        if(!button) return;
+        learningRole = button.dataset.learnRole;
+        $('learningRoles').querySelectorAll('[data-learn-role]').forEach(b=>b.classList.toggle('active', b===button));
+        renderLearning();
+      });
+      renderLearning();
+
+      roleGrid.addEventListener('click',e=>{const btn=e.target.closest('[data-role]');if(!btn)return;selectedRole=btn.dataset.role;roleGrid.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));});
+      function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300);}
+      function buildQuestions(){const bank=banks[selectedRole].questions;const type=$('typeSelect').value;let chosen=bank.filter(q=>type==='mixed'||(type==='technical'&&q[0]==='تقني')||(type==='scenario'&&q[0]==='سيناريو عملي')||(type==='hr'&&q[0]==='موارد بشرية'));if(!chosen.length)chosen=bank;const level=$('levelSelect').value;if(level==='beginner')chosen=chosen.slice(0,Math.min(10,chosen.length));else if(level==='advanced')chosen=chosen.slice().reverse();return chosen.slice(0,10);}
+      function start(){session=buildQuestions();index=0;answers=Array(session.length).fill('');skipped=[];setup.style.display='none';result.classList.remove('active');panel.classList.add('active');$('rolePill').textContent=banks[selectedRole].name;renderQuestion();panel.scrollIntoView({behavior:'smooth',block:'start'});}
+      function renderQuestion(){const q=session[index];$('questionCounter').textContent=`السؤال ${index+1} من ${session.length}`;$('progressBar').style.width=`${(index/session.length)*100}%`;$('questionCategory').textContent=q[0];$('questionText').textContent=q[1];$('questionHint').textContent=q[2];$('answerInput').value=answers[index]||'';$('wordCount').textContent=`${$('answerInput').value.length} / 3000`;$('feedbackBox').classList.remove('show');$('nextBtn').textContent=index===session.length-1?'إنهاء المقابلة وعرض الملخص':'حفظ والانتقال للسؤال التالي';$('skipBtn').disabled=false;updateQuestionHelp(q);}
+      function updateQuestionHelp(q){
+        // اعثر على ترتيب السؤال الأصلي داخل بنك الوظيفة حتى نعرض إجابته المطابقة.
+        const bankIndex = banks[selectedRole].questions.indexOf(q);
+        const answer = scientificAnswer(selectedRole, q, bankIndex);
+        $('questionHelpText').textContent = answer;
+        $('questionHelpPanel').classList.remove('open');
+        $('questionHelpPanel').setAttribute('aria-hidden','true');
+        $('questionHelpToggle').setAttribute('aria-expanded','false');
+        $('questionHelpToggle').innerHTML='<span aria-hidden="true">💡</span> اعرض الإجابة المقترحة لهذا السؤال';
+      }
+      $('questionHelpToggle').addEventListener('click',()=>{const panel=$('questionHelpPanel');const open=panel.classList.toggle('open');panel.setAttribute('aria-hidden',String(!open));$('questionHelpToggle').setAttribute('aria-expanded',String(open));$('questionHelpToggle').innerHTML=`<span aria-hidden="true">💡</span> ${open?'إخفاء الإجابة':'اعرض الإجابة المقترحة لهذا السؤال'}`;});
+      $('answerInput').addEventListener('input',()=>{$('wordCount').textContent=`${$('answerInput').value.length} / 3000`;});
+      function next(skip=false){const val=$('answerInput').value.trim();if(!skip&&!val){toast('اكتب إجابتك أو اختر تخطي السؤال.');return;}answers[index]=skip?'':val;if(skip&&!skipped.includes(index))skipped.push(index);if(index<session.length-1){index++;renderQuestion();}else finish();}
+      function finish(){
+        panel.classList.remove('active');result.classList.add('active');
+        const answered=answers.filter(a=>a.trim()).length;
+        const skippedCount=session.length-answered;
+        $('answeredCount').textContent=answered;$('skippedCount').textContent=skippedCount;$('totalCount').textContent=session.length;
+        $('scoreValue').textContent='—';$('scoreRing').style.background='conic-gradient(var(--iv-gold) 0deg,#343640 0deg)';
+        $('resultIntro').textContent='هذا تقرير لمساعدتك على مراجعة أدائك. لا يمنح درجة آلية لصحة الإجابات؛ قارن إجابتك بالإجابة المقترحة ونقاط المراجعة.';
+        const categories={};session.forEach((q,i)=>{categories[q[0]]=(categories[q[0]]||0)+(answers[i].trim()?1:0);});
+        const completedTypes=Object.entries(categories).filter(([,n])=>n>0).map(([name])=>name);
+        $('strengthText').textContent=answered?`كتبت إجابات عن ${answered} من ${session.length} أسئلة${completedTypes.length?'، وتناولت: '+completedTypes.join('، '):''}. هذه بداية جيدة للتدريب.`:'لم تكتب إجابات في هذه الجلسة؛ ابدأ بإجابة سؤال واحد ثم طوّرها.';
+        const missedTypes=[...new Set(session.filter((q,i)=>!answers[i].trim()).map(q=>q[0]))];
+        $('improveText').textContent=skippedCount?`راجع ${skippedCount} سؤالاً لم تجب عنه${missedTypes.length?'، خصوصاً قسم: '+missedTypes.join('، '):''}.`:'لم تتجاوز أي سؤال. راجع جودة إجاباتك وقارنها بالنقاط المقترحة.';
+        $('planText').textContent=skippedCount?'1) ابدأ بالأسئلة التي تخطيتها. 2) اقرأ الإجابة المقترحة لكل سؤال. 3) أعد الإجابة بصوتك في جمل قصيرة. 4) أعد المقابلة بعد المراجعة.':'1) قارن كل إجابة بالنقاط المقترحة. 2) أضف مثالاً عملياً عندما يناسب السؤال. 3) اختصر الإجابة واجعلها واضحة. 4) أعد المقابلة للتدرب على الثقة والسرعة.';
+        const list=$('reviewList');list.innerHTML='';
+        session.forEach((q,i)=>{
+          const item=document.createElement('article');item.style.cssText='margin-top:12px;padding:15px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#20232b';
+          const title=document.createElement('h3');title.style.cssText='font-size:1rem;color:var(--iv-gold);margin:0 0 7px';title.textContent=`${i+1}. ${q[1]}`;
+          const tag=document.createElement('small');tag.style.cssText='color:#b9bbc3';tag.textContent=q[0];
+          const body=document.createElement('p');body.style.cssText='white-space:pre-wrap;line-height:1.8;color:#e6e2d9;margin:8px 0 0';body.textContent='إجابتك: '+(answers[i]||'لم تتم الإجابة عن هذا السؤال.');
+          const guide=document.createElement('p');guide.style.cssText='white-space:pre-wrap;line-height:1.8;color:#f0d58d;margin:8px 0 0';guide.textContent='نقاط تساعدك في المراجعة: '+q[2];
+          const model=document.createElement('p');model.style.cssText='white-space:pre-wrap;line-height:1.8;color:#a9d6c2;margin:8px 0 0';const bankIndex=banks[selectedRole].questions.indexOf(q);model.textContent='الإجابة المقترحة: '+scientificAnswer(selectedRole,q,bankIndex);
+          const self=document.createElement('p');self.style.cssText='color:#d0d4dc;font-size:.9rem;line-height:1.8;margin:8px 0 0';self.textContent=answers[i]?'قيّم نفسك: هل ذكرت الفكرة الأساسية؟ وهل كانت إجابتك واضحة ومختصرة؟':'تدرّب على هذا السؤال بعد قراءة الإجابة المقترحة.';
+          item.append(title,tag,body,guide,model,self);list.appendChild(item);
+        });
+        result.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+      $('startBtn').addEventListener('click',start);$('nextBtn').addEventListener('click',()=>next(false));$('skipBtn').addEventListener('click',()=>next(true));$('retryBtn').addEventListener('click',start);$('backBtn').addEventListener('click',()=>{result.classList.remove('active');setup.style.display='block';setup.scrollIntoView({behavior:'smooth',block:'start'});});
+    })();
+  </script>
+</body>
+</html>

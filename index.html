@@ -35,13 +35,12 @@
 
         <nav class="nav-links home-nav-links">
             <a href="index.html" class="active">⌂ الرئيسية</a>
-            <a href="lessons.html">▤ الدروس</a>
-            <a href="#network-lab">⚗ المختبر</a>
             <a href="quiz.html">▣ اختبر معلوماتك</a>
-                <a href="certifications.html"> الشهادات المهنية</a>
             <a href="dictionary.html">📖 القاموس</a>
             <a href="config.html">▧ مرجع الأوامر</a>
             <a href="network-tools.html">🧰 أدوات العرّاب</a>
+            <a href="interview-simulator.html">⚗ المقابلات الوظيفية</a>
+            <a href="certifications.html">⚗ الشهادات المهنيّة</a>
             <a href="terminal.html">⌨ CLI</a>
             <a href="profile.html">♙ حسابي</a>
             <a href="admin.html" id="adminNavLink" style="display:none;">🛠️ لوحة الإدارة</a>
@@ -220,16 +219,18 @@
                 color: #f7f4eb;
                 box-shadow: 0 12px 34px rgba(0,0,0,.18);
             }
-            .home-youtube-image {
+            .home-interview-visual {
                 position: absolute;
                 inset: 0;
                 z-index: -2;
-                display: block;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 width: 100%;
                 height: 100%;
-                object-fit: cover;
-                object-position: center;
-                border: 0;
+                color: rgba(234,214,154,.92);
+                font-size: clamp(7rem, 18vw, 13rem);
+                background: radial-gradient(circle at 28% 32%, rgba(203,183,122,.23), transparent 28%), linear-gradient(135deg,#101827,#171923 55%,#0b0d12);
                 transition: transform .35s ease;
             }
             .home-youtube-card::after {
@@ -239,7 +240,7 @@
                 z-index: -1;
                 background: linear-gradient(90deg, rgba(5,7,10,.28) 0%, rgba(5,7,10,.62) 48%, rgba(5,7,10,.9) 100%);
             }
-            .home-youtube-card:hover .home-youtube-image { transform: scale(1.035); }
+            .home-youtube-card:hover .home-interview-visual { transform: scale(1.035); }
             .home-youtube-icon { display: none; }
             .home-youtube-copy { position: relative; padding: clamp(28px, 3vw, 42px); text-align: right; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
             .home-youtube-copy h2 { margin: 0 0 12px; color: #f2d27e; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 800; }
@@ -255,12 +256,12 @@
             }
         </style>
         <div class="home-bottom-cards-grid">
-            <article class="home-youtube-card" aria-labelledby="home-youtube-title">
-                <img class="home-youtube-image" src="images/youtube-library.png" alt="مكتبة فيديوهات تعليم الشبكات على يوتيوب" loading="lazy" decoding="async">
+            <article class="home-youtube-card" aria-labelledby="home-interview-title">
+                <div class="home-interview-visual" aria-hidden="true">🎙️</div>
                 <div class="home-youtube-copy">
-                    <h2 id="home-youtube-title">مكتبة الفيديو التعليمية</h2>
-                    <p>تعلّم الشبكات من خلال مصادر يوتيوب مرتبة حسب المستوى: الأساسيات، IP وSubnetting، Cisco، Huawei، وVLAN وRouting.</p>
-                    <a class="home-feedback-open home-youtube-link" href="youtube-learning.html">استكشف مصادر التعلّم <span aria-hidden="true">←</span></a>
+                    <h2 id="home-interview-title">محاكي المقابلات الوظيفية</h2>
+                    <p>استعد لسوق العمل في مجال الشبكات وتقنية المعلومات. تعلّم إجابات الأسئلة الشائعة، وجهّز نفسك للمقابلة، ثم تدرّب على مقابلة تجريبية.</p>
+                    <a class="home-feedback-open home-youtube-link" href="interview-simulator.html">ابدأ الاستعداد للمقابلة <span aria-hidden="true">←</span></a>
                 </div>
             </article>
             <div class="home-feedback-card">
